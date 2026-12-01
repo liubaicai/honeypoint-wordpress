@@ -452,7 +452,7 @@ forwarder 封装后，一条 Kafka 消息长这样（下面是**合法 JSON**，
 | | `alert_category` / `alert_action` / `level` / `alert_severity` | `web_access` / `allowed` / 4 / 4（访问日志不是告警） |
 | `fingerprint` | `wid` / `log_id` / `message` | `fp.visitor_id`（设备指纹哈希） |
 | | `request` | `fp.page.url` |
-| | `alert_action` | `fp.navigator.webdriver`（`true` = Selenium/Puppeteer 类工具） |
+| | `alert_action` | `fp.navigator.webdriver` 映射为 `automation` / `human`（不能直接放 bool，见下方坑） |
 | | `attack_tool_category` | `fp.navigator.platform` |
 | | `alert_category` | `browser_fingerprint` |
 | `waf_alert` | `alert_sid` | ModSecurity 规则号（`942100` / `949110` …），`int` |
@@ -469,6 +469,7 @@ forwarder 封装后，一条 Kafka 消息长这样（下面是**合法 JSON**，
 - `aggregate` 的 `concat` **忽略 separator**，要带分隔符请用 `join`。
 - `transform coalesce` 的 `target` 必须先 `extract` 过，否则报「字段未抽取」。
 - `alert_sid` 在 ClickHouse 里是 `Int64`，规则号必须 `"type": "int"`。
+- **任何输出字段都不能是 Go `bool`**：ClickHouse `AppendRow` 对 String / Int64 列都报 `converting bool to String is unsupported`。源数据里的布尔值（如 `navigator.webdriver`）必须用 `map_value` 映射成字符串标签；规则里所有 extract 都显式标了 `type`。
 
 #### 在 caribbean「运行测试」里验证这条规则
 
