@@ -15,10 +15,11 @@ services:
     environment:
       # ---- 站点 ----
       SERVER_NAME: "${SITE_HOST:-honeypot.local}"
-      # 有 CDN/LB 在前面时打开真实 IP：
-      # USE_REAL_IP: "yes"
-      # REAL_IP_FROM: "203.0.113.0/24"
-      # REAL_IP_HEADER: "X-Forwarded-For"
+      # 前面有 CDN / LB / 反向代理时在 .env 里设置（例：caddy 反代 + EdgeOne CDN）：
+      #   USE_REAL_IP=yes  REAL_IP_FROM=127.0.0.1 172.16.0.0/12  REAL_IP_HEADER=X-Real-IP
+      USE_REAL_IP: "${USE_REAL_IP:-no}"
+      REAL_IP_FROM: "${REAL_IP_FROM:-127.0.0.1}"
+      REAL_IP_HEADER: "${REAL_IP_HEADER:-X-Forwarded-For}"
       # ---- 只告警不拦截：取消注释 ----
       # MODSECURITY_SEC_RULE_ENGINE: "DetectionOnly"
       # ---- syslog 外发到指定目标：host:port[:tcp|udp]，留空 = 只落本地 ----
