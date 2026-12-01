@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<title>Log In &lsaquo; Flavor Studio &#8212; WordPress</title>
+	<meta name="robots" content="max-image-preview:large, noindex, noarchive" />
+	<meta name="viewport" content="width=device-width" />
+	<link rel="stylesheet" id="dashicons-css" href="../assets/wp-includes/css/dashicons.min.css" type="text/css" media="all" />
+	<link rel="stylesheet" id="buttons-css" href="../assets/wp-includes/css/buttons.min.css" type="text/css" media="all" />
+	<link rel="stylesheet" id="forms-css" href="../assets/wp-admin/css/forms.min.css" type="text/css" media="all" />
+	<link rel="stylesheet" id="l10n-css" href="../assets/wp-admin/css/l10n.min.css" type="text/css" media="all" />
+	<link rel="stylesheet" id="login-css" href="../assets/wp-admin/css/login.min.css" type="text/css" media="all" />
+	<style id="custom-login-css">
+		.login .button.wp-hide-pw .dashicons {
+			font-size: 1.25rem;
+		}
+		#login_error, .login .message, .login .notice {
+			word-wrap: break-word;
+		}
+		.language-switcher .dashicons-translation {
+			vertical-align: text-bottom;
+			margin-right: 2px;
+		}
+	</style>
+</head>
+<body class="login js login-action-login wp-core-ui locale-en-us">
+<div id="login">
+	<h1><a href="https://wordpress.org/">Powered by WordPress</a></h1>
+
+	<form name="loginform" id="loginform" action="#" method="post">
+		<p>
+			<label for="user_login">Username or Email Address</label>
+			<input type="text" name="log" id="user_login" class="input" value="" size="20" autocapitalize="off" autocomplete="username" required="required" />
+		</p>
+		<div class="user-pass-wrap">
+			<label for="user_pass">Password</label>
+			<div class="wp-pwd">
+				<input type="password" name="pwd" id="user_pass" class="input password-input" value="" size="20" autocomplete="current-password" spellcheck="false" required="required" />
+				<button type="button" class="button button-secondary wp-hide-pw hide-if-no-js" data-toggle="0" aria-label="Show password">
+					<span class="dashicons dashicons-visibility" aria-hidden="true"></span>
+				</button>
+			</div>
+		</div>
+		<p class="forgetmenot">
+			<input name="rememberme" type="checkbox" id="rememberme" value="forever" />
+			<label for="rememberme">Remember Me</label>
+		</p>
+		<p class="submit">
+			<input type="submit" name="wp-submit" id="wp-submit" class="button button-primary button-large" value="Log In" />
+			<input type="hidden" name="redirect_to" value="../wp-admin/index.html" />
+			<input type="hidden" name="testcookie" value="1" />
+		</p>
+	</form>
+
+	<p id="nav">
+		<a class="wp-login-register" href="#">Register</a>
+		&nbsp;|&nbsp;
+		<a class="wp-login-lost-password" href="#">Lost your password?</a>
+	</p>
+	<p id="backtoblog">
+		<a href="../">&larr; Go to Flavor Studio</a>
+	</p>
+	<div class="privacy-policy-page-link">
+		<a href="../privacy-policy.html">Privacy Policy</a>
+	</div>
+</div>
+
+<script>
+// Password show/hide toggle
+(function(){
+	var btn = document.querySelector('.wp-hide-pw');
+	if (!btn) return;
+	btn.addEventListener('click', function() {
+		var input = document.getElementById('user_pass');
+		var icon = btn.querySelector('.dashicons');
+		if (input.type === 'password') {
+			input.type = 'text';
+			icon.className = 'dashicons dashicons-hidden';
+			btn.setAttribute('aria-label', 'Hide password');
+		} else {
+			input.type = 'password';
+			icon.className = 'dashicons dashicons-visibility';
+			btn.setAttribute('aria-label', 'Show password');
+		}
+	});
+})();
+
+// Auto-focus username field
+(function(){
+	setTimeout(function() {
+		try {
+			var d = document.getElementById('user_login');
+			if (d.value === '') {
+				d.focus();
+			} else {
+				document.getElementById('user_pass').focus();
+			}
+		} catch(er) {}
+	}, 200);
+})();
+
+// Handle login form submission
+document.getElementById('loginform').addEventListener('submit', function(e) {
+	e.preventDefault();
+	var user = document.getElementById('user_login').value.trim();
+	var pass = document.getElementById('user_pass').value;
+
+	// Allow admin user to log in with any password
+	if (user.toLowerCase() === 'admin' && pass) {
+		window.location.href = '../wp-admin/index.html';
+		return;
+	}
+
+	// Show WordPress-style error for other users
+	var existing = document.getElementById('login_error');
+	if (existing) existing.remove();
+	var err = document.createElement('div');
+	err.id = 'login_error';
+	var msg;
+	if (!user) {
+		msg = '<strong>Error:</strong> The username field is empty.';
+	} else if (!pass) {
+		msg = '<strong>Error:</strong> The password field is empty.';
+	} else {
+		msg = '<strong>Error:</strong> The password you entered for the username <strong>' +
+		  user.replace(/</g,'&lt;').replace(/>/g,'&gt;') +
+		  '</strong> is incorrect. <a href="#">Lost your password?</a>';
+	}
+	err.innerHTML = msg;
+	var form = document.getElementById('loginform');
+	form.parentNode.insertBefore(err, form);
+	document.getElementById('user_pass').value = '';
+	document.getElementById('user_pass').focus();
+});
+</script>
+</body>
+</html>

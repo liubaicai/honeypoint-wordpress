@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr" class="wp-toolbar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Site Health &#8249; Flavor Studio &#8212; WordPress</title>
+  <link rel="stylesheet" href="../assets/wp-includes/css/dashicons.min.css"><link rel="stylesheet" href="../assets/wp-includes/css/admin-bar.min.css"><link rel="stylesheet" href="../assets/wp-includes/css/buttons.min.css"><link rel="stylesheet" href="../assets/wp-admin/css/common.min.css"><link rel="stylesheet" href="../assets/wp-admin/css/forms.min.css"><link rel="stylesheet" href="../assets/wp-admin/css/admin-menu.min.css"><link rel="stylesheet" href="../assets/wp-admin/css/site-health.min.css"><link rel="stylesheet" href="../assets/wp-admin/css/wp-admin.min.css"><link rel="stylesheet" href="./static-override.css">
+</head>
+<body class="wp-admin wp-core-ui js site-health-php auto-fold admin-bar branch-6-8 version-6-8-2 admin-color-fresh locale-en-us no-customize-support no-svg">
+  <div id="wpadminbar" class="nojq nojs"><div class="quicklinks" id="wp-toolbar" role="navigation" aria-label="Toolbar"><ul role="menu" id="wp-admin-bar-root-default" class="ab-top-menu"><li role="group" id="wp-admin-bar-menu-toggle"><a class="ab-item" role="menuitem" href="#adminmenumain" aria-label="Menu"><span class="ab-icon dashicons dashicons-menu"></span></a></li><li role="group" id="wp-admin-bar-wp-logo" class="menupop"><a class="ab-item" role="menuitem" href="#" aria-expanded="false"><span class="ab-icon" aria-hidden="true"></span><span class="screen-reader-text">About WordPress</span></a><div class="ab-sub-wrapper"><ul role="menu" id="wp-admin-bar-wp-logo-default" class="ab-submenu"><li role="group" id="wp-admin-bar-about"><a class="ab-item" role="menuitem" href="#">About WordPress</a></li><li role="group" id="wp-admin-bar-documentation"><a class="ab-item" role="menuitem" href="#">Documentation</a></li><li role="group" id="wp-admin-bar-support-forums"><a class="ab-item" role="menuitem" href="#">Support</a></li><li role="group" id="wp-admin-bar-feedback"><a class="ab-item" role="menuitem" href="#">Feedback</a></li></ul></div></li><li role="group" id="wp-admin-bar-site-name" class="menupop"><a class="ab-item" role="menuitem" href="#" aria-expanded="false">Flavor Studio</a><div class="ab-sub-wrapper"><ul role="menu" id="wp-admin-bar-site-name-default" class="ab-submenu"><li role="group" id="wp-admin-bar-view-site"><a class="ab-item" role="menuitem" href="../">Visit Site</a></li></ul></div></li><li role="group" id="wp-admin-bar-updates"><a class="ab-item" role="menuitem" href="./update-core.html"><span class="ab-icon dashicons dashicons-update" aria-hidden="true"></span><span class="ab-label">3</span><span class="screen-reader-text updates-available-text">3 updates available</span></a></li><li role="group" id="wp-admin-bar-comments"><a class="ab-item" role="menuitem" href="./comments.html"><span class="ab-icon dashicons dashicons-admin-comments" aria-hidden="true"></span><span class="ab-label awaiting-mod pending-count count-2"><span class="pending-count">2</span></span><span class="screen-reader-text comments-in-moderation-text">2 comments in moderation</span></a></li><li role="group" id="wp-admin-bar-new-content" class="menupop"><a class="ab-item" role="menuitem" href="#" aria-expanded="false"><span class="ab-icon dashicons dashicons-plus" aria-hidden="true"></span><span class="ab-label">New</span></a><div class="ab-sub-wrapper"><ul role="menu" id="wp-admin-bar-new-content-default" class="ab-submenu"><li role="group" id="wp-admin-bar-new-post"><a class="ab-item" role="menuitem" href="#">Post</a></li><li role="group" id="wp-admin-bar-new-media"><a class="ab-item" role="menuitem" href="./media-new.html">Media</a></li><li role="group" id="wp-admin-bar-new-page"><a class="ab-item" role="menuitem" href="#">Page</a></li><li role="group" id="wp-admin-bar-new-user"><a class="ab-item" role="menuitem" href="./user-new.html">User</a></li></ul></div></li></ul><ul role="menu" id="wp-admin-bar-top-secondary" class="ab-top-secondary ab-top-menu"><li role="group" id="wp-admin-bar-search" class="admin-bar-search"><div class="ab-item ab-empty-item" role="menuitem"><form action="#" method="get" id="adminbarsearch"><input class="adminbar-input" name="s" id="adminbar-search" type="text" value="" maxlength="150" placeholder="Search"><label class="screen-reader-text" for="adminbar-search">Search</label><input type="submit" class="adminbar-button" value="Search"></form></div></li><li role="group" id="wp-admin-bar-my-account" class="menupop with-avatar"><a class="ab-item" role="menuitem" href="#" aria-expanded="false">Howdy, James Carter<span class="display-name"></span><span class="wp-admin-bar-avatar"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='52' viewBox='0 0 52 52'%3E%3Crect width='52' height='52' rx='26' fill='%23dcdcde'/%3E%3Ccircle cx='26' cy='20' r='10' fill='%23787c82'/%3E%3Cpath d='M10 47c2-9 10-14 16-14s14 5 16 14' fill='%23787c82'/%3E%3C/svg%3E"></span></a><div class="ab-sub-wrapper"><ul role="menu" id="wp-admin-bar-user-actions" class="ab-submenu"><li role="group" id="wp-admin-bar-user-info"><a class="ab-item" role="menuitem" href="#"><span class="display-name">James Carter</span><span class="username">james@flavorstudio.com</span></a></li><li role="group" id="wp-admin-bar-edit-profile"><a class="ab-item" role="menuitem" href="./profile.html">Edit Profile</a></li><li role="group" id="wp-admin-bar-logout"><a class="ab-item" role="menuitem" href="../wp-login/">Log Out</a></li></ul></div></li></ul></div></div>
+  <div id="wpwrap">
+    <div id="adminmenumain" role="navigation" aria-label="Main menu"><a href="#wpbody-content" class="screen-reader-shortcut">Skip to main content</a><a href="#wp-toolbar" class="screen-reader-shortcut">Skip to toolbar</a><div id="adminmenuback"></div><div id="adminmenuwrap"><ul id="adminmenu"><li class="wp-first-item wp-not-current-submenu wp-has-submenu menu-top menu-icon-dashboard" id="menu-dashboard"><a href="./index.html" class="wp-not-current-submenu menu-top"><div class="wp-menu-arrow"><div></div></div><div class="wp-menu-image dashicons-before dashicons-dashboard" aria-hidden="true"><br></div><div class="wp-menu-name">Dashboard</div></a><ul class="wp-submenu wp-submenu-wrap"><li class="wp-submenu-head" aria-hidden="true">Dashboard</li><li class=" wp-first-item"><a href="./index.html">Home</a></li><li class=""><a href="./update-core.html">Updates <span class="update-plugins count-3"><span class="plugin-count">3</span></span></a></li></ul></li><li class="wp-not-current-submenu wp-menu-separator" aria-hidden="true"><div class="separator"></div></li><li class="wp-not-current-submenu wp-has-submenu menu-top menu-icon-post" id="menu-posts"><a href="./posts.html" class="wp-not-current-submenu menu-top"><div class="wp-menu-arrow"><div></div></div><div class="wp-menu-image dashicons-before dashicons-admin-post" aria-hidden="true"><br></div><div class="wp-menu-name">Posts</div></a><ul class="wp-submenu wp-submenu-wrap"><li class="wp-submenu-head" aria-hidden="true">Posts</li><li class=" wp-first-item"><a href="./posts.html">All Posts</a></li><li class=""><a href="./post-new.html">Add New Post</a></li><li class=""><a href="./categories.html">Categories</a></li><li class=""><a href="./tags.html">Tags</a></li></ul></li><li class="wp-not-current-submenu wp-has-submenu menu-top menu-icon-media" id="menu-media"><a href="./media.html" class="wp-not-current-submenu menu-top"><div class="wp-menu-arrow"><div></div></div><div class="wp-menu-image dashicons-before dashicons-admin-media" aria-hidden="true"><br></div><div class="wp-menu-name">Media</div></a><ul class="wp-submenu wp-submenu-wrap"><li class="wp-submenu-head" aria-hidden="true">Media</li><li class=" wp-first-item"><a href="./media.html">Library</a></li><li class=""><a href="./media-new.html">Add New Media File</a></li></ul></li><li class="wp-not-current-submenu wp-has-submenu menu-top menu-icon-page" id="menu-pages"><a href="./pages.html" class="wp-not-current-submenu menu-top"><div class="wp-menu-arrow"><div></div></div><div class="wp-menu-image dashicons-before dashicons-admin-page" aria-hidden="true"><br></div><div class="wp-menu-name">Pages</div></a><ul class="wp-submenu wp-submenu-wrap"><li class="wp-submenu-head" aria-hidden="true">Pages</li><li class=" wp-first-item"><a href="./pages.html">All Pages</a></li><li class=""><a href="./page-new.html">Add New Page</a></li></ul></li><li class="wp-not-current-submenu wp-has-submenu menu-top menu-icon-comments" id="menu-comments"><a href="./comments.html" class="wp-not-current-submenu menu-top"><div class="wp-menu-arrow"><div></div></div><div class="wp-menu-image dashicons-before dashicons-admin-comments" aria-hidden="true"><br></div><div class="wp-menu-name">Comments <span class="awaiting-mod count-2"><span class="pending-count" aria-hidden="true">2</span></span></div></a><ul class="wp-submenu wp-submenu-wrap"><li class="wp-submenu-head" aria-hidden="true">Comments</li><li class=" wp-first-item"><a href="./comments.html">All Comments</a></li></ul></li><li class="wp-not-current-submenu wp-menu-separator" aria-hidden="true"><div class="separator"></div></li><li class="wp-not-current-submenu wp-has-submenu menu-top menu-icon-appearance" id="menu-appearance"><a href="./themes.html" class="wp-not-current-submenu menu-top"><div class="wp-menu-arrow"><div></div></div><div class="wp-menu-image dashicons-before dashicons-admin-appearance" aria-hidden="true"><br></div><div class="wp-menu-name">Appearance</div></a><ul class="wp-submenu wp-submenu-wrap"><li class="wp-submenu-head" aria-hidden="true">Appearance</li><li class=" wp-first-item"><a href="./themes.html">Themes</a></li><li class=""><a href="./widgets.html">Widgets</a></li><li class=""><a href="./nav-menus.html">Menus</a></li><li class=""><a href="./theme-editor.html">Theme File Editor</a></li></ul></li><li class="wp-not-current-submenu wp-has-submenu menu-top menu-icon-plugins" id="menu-plugins"><a href="./plugins.html" class="wp-not-current-submenu menu-top"><div class="wp-menu-arrow"><div></div></div><div class="wp-menu-image dashicons-before dashicons-admin-plugins" aria-hidden="true"><br></div><div class="wp-menu-name">Plugins <span class="update-plugins count-1"><span class="plugin-count">1</span></span></div></a><ul class="wp-submenu wp-submenu-wrap"><li class="wp-submenu-head" aria-hidden="true">Plugins</li><li class=" wp-first-item"><a href="./plugins.html">Installed Plugins</a></li><li class=""><a href="./plugin-install.html">Add New Plugin</a></li><li class=""><a href="./plugin-editor.html">Plugin File Editor</a></li></ul></li><li class="wp-not-current-submenu wp-has-submenu menu-top menu-icon-users" id="menu-users"><a href="./users.html" class="wp-not-current-submenu menu-top"><div class="wp-menu-arrow"><div></div></div><div class="wp-menu-image dashicons-before dashicons-admin-users" aria-hidden="true"><br></div><div class="wp-menu-name">Users</div></a><ul class="wp-submenu wp-submenu-wrap"><li class="wp-submenu-head" aria-hidden="true">Users</li><li class=" wp-first-item"><a href="./users.html">All Users</a></li><li class=""><a href="./user-new.html">Add New User</a></li><li class=""><a href="./profile.html">Profile</a></li></ul></li><li class="wp-has-current-submenu wp-menu-open wp-has-submenu menu-top menu-icon-tools" id="menu-tools"><a href="./tools.html" class="wp-has-current-submenu wp-menu-open menu-top"><div class="wp-menu-arrow"><div></div></div><div class="wp-menu-image dashicons-before dashicons-admin-tools" aria-hidden="true"><br></div><div class="wp-menu-name">Tools</div></a><ul class="wp-submenu wp-submenu-wrap"><li class="wp-submenu-head" aria-hidden="true">Tools</li><li class=" wp-first-item"><a href="./tools.html">Available Tools</a></li><li class=""><a href="./import.html">Import</a></li><li class=""><a href="./export.html">Export</a></li><li class=" current"><a href="./site-health.html" class="current" aria-current="page">Site Health</a></li><li class=""><a href="./export-personal-data.html">Export Personal Data</a></li><li class=""><a href="./erase-personal-data.html">Erase Personal Data</a></li></ul></li><li class="wp-not-current-submenu wp-menu-separator" aria-hidden="true"><div class="separator"></div></li><li class="wp-not-current-submenu wp-has-submenu menu-top menu-icon-settings" id="menu-settings"><a href="./settings.html" class="wp-not-current-submenu menu-top"><div class="wp-menu-arrow"><div></div></div><div class="wp-menu-image dashicons-before dashicons-admin-settings" aria-hidden="true"><br></div><div class="wp-menu-name">Settings</div></a><ul class="wp-submenu wp-submenu-wrap"><li class="wp-submenu-head" aria-hidden="true">Settings</li><li class=" wp-first-item"><a href="./settings.html">General</a></li><li class=""><a href="./options-writing.html">Writing</a></li><li class=""><a href="./options-reading.html">Reading</a></li><li class=""><a href="./options-discussion.html">Discussion</a></li><li class=""><a href="./options-media.html">Media</a></li><li class=""><a href="./options-permalink.html">Permalinks</a></li><li class=""><a href="./options-privacy.html">Privacy</a></li></ul></li><li id="collapse-menu" class="hide-if-no-js"><button type="button" id="collapse-button" aria-label="Collapse Main menu" aria-expanded="true"><span class="collapse-button-icon" aria-hidden="true"></span><span class="collapse-button-label">Collapse menu</span></button></li></ul></div></div>
+    <div id="wpcontent">
+      <div id="wpbody" role="main">
+        <div id="wpbody-content">
+          <div class="update-nag notice notice-warning inline" style="display:block;"><p><strong>WordPress 6.8.3 is available!</strong> <a href="./update-core.html">Please update now</a>.</p></div>
+          
+          <style>
+            .health-check-header { background:#fff; padding:20px 20px 0; margin:0 0 0; border-bottom:1px solid #c3c4c7; }
+            .health-check-title-section { display:flex; align-items:center; }
+            .health-check-title-section h1 { margin:0 0 10px; font-size:23px; font-weight:400; }
+            .health-check-tabs-wrapper { display:flex; gap:0; margin:0; }
+            .health-check-tab { padding:9px 14px 6px; text-decoration:none; font-size:14px; color:#50575e; border:1px solid transparent; border-bottom:none; margin-bottom:-1px; background:transparent; cursor:pointer; }
+            .health-check-tab.active { background:#f0f0f1; border-color:#c3c4c7; border-bottom-color:#f0f0f1; color:#1d2327; font-weight:600; }
+            .health-check-tab:not(.active):hover { color:#2271b1; }
+            .site-health-progress-wrapper svg circle:first-child { transition: stroke-dashoffset 0.5s ease; }
+            .health-check-body { background:#f0f0f1; padding:0 20px 20px; }
+            .health-check-accordion { background:#fff; border:1px solid #c3c4c7; margin-bottom:-1px; }
+            .health-check-accordion-heading { margin:0; padding:0; }
+            .health-check-accordion-trigger { display:flex; align-items:center; width:100%; padding:12px 16px; background:none; border:none; cursor:pointer; text-align:left; font-size:14px; gap:8px; }
+            .health-check-accordion-trigger:hover { background:#f6f7f7; }
+            .health-check-accordion-trigger .title { flex:1; font-weight:600; color:#1d2327; }
+            .health-check-accordion-trigger .badge { display:inline-block; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:600; line-height:1.6; }
+            .health-check-accordion-trigger .badge.green { background:#d3f4d3; color:#00450c; }
+            .health-check-accordion-trigger .badge.blue { background:#d0e6ff; color:#003088; }
+            .health-check-accordion-trigger .badge.orange { background:#fcf0e3; color:#6e3500; }
+            .health-check-accordion-trigger .badge.red { background:#fcdddd; color:#8a0000; }
+            .health-check-accordion-trigger .icon { width:0; height:0; border-left:5px solid transparent; border-right:5px solid transparent; border-top:5px solid #50575e; transition:transform .15s ease; }
+            .health-check-accordion-trigger[aria-expanded="true"] .icon { transform:rotate(180deg); }
+            .health-check-accordion-panel { padding:12px 16px 16px; border-top:1px solid #c3c4c7; }
+            .health-check-accordion-panel p { margin:0 0 8px; color:#50575e; }
+            .site-health-issues-wrapper { margin-top:20px; }
+            .site-health-issue-count-title { font-size:14px; font-weight:600; margin:24px 0 8px; color:#1d2327; }
+            .site-health-issue-count-title:first-child { margin-top:0; }
+            .health-check-tab-content { display:block; }
+            .health-check-tab-content[aria-hidden="true"] { display:none; }
+            #health-check-info-tab .widefat { margin-bottom:20px; }
+            #health-check-info-tab .widefat th { font-weight:600; width:30%; }
+            #health-check-info-tab .widefat td, #health-check-info-tab .widefat th { padding:10px 12px; }
+            #health-check-info-tab h3 { font-size:14px; margin:24px 0 8px; }
+            #health-check-info-tab h3:first-child { margin-top:4px; }
+          </style>
+
+          <div class="health-check-header">
+            <div class="health-check-title-section">
+              <h1>Site Health</h1>
+            </div>
+            <div class="health-check-tabs-wrapper">
+              <a href="#" class="health-check-tab active" data-tab="status" aria-current="true" onclick="document.getElementById('health-check-status-tab').setAttribute('aria-hidden','false');document.getElementById('health-check-info-tab').setAttribute('aria-hidden','true');this.classList.add('active');this.nextElementSibling.classList.remove('active');this.setAttribute('aria-current','true');this.nextElementSibling.removeAttribute('aria-current');return false;">Status</a>
+              <a href="#" class="health-check-tab" data-tab="info" onclick="document.getElementById('health-check-info-tab').setAttribute('aria-hidden','false');document.getElementById('health-check-status-tab').setAttribute('aria-hidden','true');this.classList.add('active');this.previousElementSibling.classList.remove('active');this.setAttribute('aria-current','true');this.previousElementSibling.removeAttribute('aria-current');return false;">Info</a>
+            </div>
+          </div>
+
+          <!-- Status Tab -->
+          <div id="health-check-status-tab" class="health-check-tab-content" aria-hidden="false">
+          <div class="wrap health-check-body">
+
+            <div class="site-health-progress-wrapper" style="position:relative;width:200px;height:200px;margin:30px auto;">
+              <svg role="img" aria-hidden="true" focusable="false" width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="100" cy="100" r="90" fill="none" stroke="#e0e0e0" stroke-width="12"/>
+                <circle cx="100" cy="100" r="90" fill="none" stroke="#00a32a" stroke-width="12" stroke-dasharray="565.48" stroke-dashoffset="56.55" stroke-linecap="round" transform="rotate(-90 100 100)"/>
+              </svg>
+              <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;">
+                <span style="font-size:60px;font-weight:600;color:#00a32a;">A</span>
+              </div>
+            </div>
+
+            <div style="text-align:center;margin-bottom:30px;">
+              <p style="font-size:17px;font-weight:600;margin:0 0 6px;color:#1d2327;">Great job! Everything is running smoothly.</p>
+              <p style="color:#646970;margin:0;">A flavor of your site&rsquo;s health is shown below. Take action on items listed as critical or recommended.</p>
+            </div>
+
+            <div class="site-health-issues-wrapper">
+
+              <!-- Critical Issues (0) -->
+              <h3 class="site-health-issue-count-title">Critical issues <span style="background:#fcdddd;color:#8a0000;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:600;margin-left:4px;">0</span></h3>
+              <div style="background:#fff;border:1px solid #c3c4c7;padding:16px;color:#646970;margin-bottom:4px;">
+                No critical issues detected. Great job!
+              </div>
+
+              <!-- Recommended improvements (2) -->
+              <h3 class="site-health-issue-count-title" style="margin-top:24px;">Recommended improvements <span style="background:#fcf0e3;color:#6e3500;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:600;margin-left:4px;">2</span></h3>
+
+              <div class="health-check-accordion">
+                <div class="health-check-accordion-heading">
+                  <button aria-expanded="false" class="health-check-accordion-trigger" type="button" onclick="var p=this.parentElement.nextElementSibling;var ex=this.getAttribute('aria-expanded')==='true';this.setAttribute('aria-expanded',!ex);p.hidden=ex;">
+                    <span class="dashicons dashicons-warning" style="color:#dba617;flex-shrink:0;"></span>
+                    <span class="title">You should remove inactive plugins</span>
+                    <span class="badge orange">Recommended</span>
+                    <span class="icon"></span>
+                  </button>
+                </div>
+                <div class="health-check-accordion-panel" hidden>
+                  <p>Inactive plugins are tempting targets for attackers. If you are not going to use a plugin, it is best to remove it.</p>
+                  <p><strong>Inactive plugins:</strong> Classic Editor</p>
+                  <p>You can manage your plugins from the <a href="./plugins.html">Plugins page</a>.</p>
+                </div>
+              </div>
+
+              <div class="health-check-accordion">
+                <div class="health-check-accordion-heading">
+                  <button aria-expanded="false" class="health-check-accordion-trigger" type="button" onclick="var p=this.parentElement.nextElementSibling;var ex=this.getAttribute('aria-expanded')==='true';this.setAttribute('aria-expanded',!ex);p.hidden=ex;">
+                    <span class="dashicons dashicons-warning" style="color:#dba617;flex-shrink:0;"></span>
+                    <span class="title">An active PHP session was detected</span>
+                    <span class="badge orange">Recommended</span>
+                    <span class="icon"></span>
+                  </button>
+                </div>
+                <div class="health-check-accordion-panel" hidden>
+                  <p>A PHP session was created by a <code>session_start()</code> function call. This interferes with REST API and loopback requests. The session should be closed by <code>session_write_close()</code> before making any HTTP requests.</p>
+                </div>
+              </div>
+
+              <!-- Passed tests (12) -->
+              <h3 class="site-health-issue-count-title" style="margin-top:24px;">Passed tests <span style="background:#d3f4d3;color:#00450c;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:600;margin-left:4px;">12</span></h3>
+
+              <div class="health-check-accordion">
+                <div class="health-check-accordion-heading">
+                  <button aria-expanded="false" class="health-check-accordion-trigger" type="button" onclick="var p=this.parentElement.nextElementSibling;var ex=this.getAttribute('aria-expanded')==='true';this.setAttribute('aria-expanded',!ex);p.hidden=ex;">
+                    <span class="dashicons dashicons-yes-alt" style="color:#00a32a;flex-shrink:0;"></span>
+                    <span class="title">WordPress version is up to date</span>
+                    <span class="badge green">Good</span>
+                    <span class="icon"></span>
+                  </button>
+                </div>
+                <div class="health-check-accordion-panel" hidden>
+                  <p>You are running the latest version of WordPress (<strong>6.8.2</strong>).</p>
+                </div>
+              </div>
+
+              <div class="health-check-accordion">
+                <div class="health-check-accordion-heading">
+                  <button aria-expanded="false" class="health-check-accordion-trigger" type="button" onclick="var p=this.parentElement.nextElementSibling;var ex=this.getAttribute('aria-expanded')==='true';this.setAttribute('aria-expanded',!ex);p.hidden=ex;">
+                    <span class="dashicons dashicons-yes-alt" style="color:#00a32a;flex-shrink:0;"></span>
+                    <span class="title">PHP version is up to date</span>
+                    <span class="badge green">Good</span>
+                    <span class="icon"></span>
+                  </button>
+                </div>
+                <div class="health-check-accordion-panel" hidden>
+                  <p>You are running <strong>PHP 8.2.15</strong>, which meets the minimum requirement. For best performance and security, we recommend PHP 8.2 or higher.</p>
+                </div>
+              </div>
+
+              <div class="health-check-accordion">
+                <div class="health-check-accordion-heading">
+                  <button aria-expanded="false" class="health-check-accordion-trigger" type="button" onclick="var p=this.parentElement.nextElementSibling;var ex=this.getAttribute('aria-expanded')==='true';this.setAttribute('aria-expanded',!ex);p.hidden=ex;">
+                    <span class="dashicons dashicons-yes-alt" style="color:#00a32a;flex-shrink:0;"></span>
+                    <span class="title">Your SQL server is up to date</span>
+                    <span class="badge green">Good</span>
+                    <span class="icon"></span>
+                  </button>
+                </div>
+                <div class="health-check-accordion-panel" hidden>
+                  <p>You are running <strong>MySQL 8.0.35</strong>, which is supported by WordPress. The minimum required MySQL version is 5.5.</p>
+                </div>
+              </div>
+
+              <div class="health-check-accordion">
+                <div class="health-check-accordion-heading">
+                  <button aria-expanded="false" class="health-check-accordion-trigger" type="button" onclick="var p=this.parentElement.nextElementSibling;var ex=this.getAttribute('aria-expanded')==='true';this.setAttribute('aria-expanded',!ex);p.hidden=ex;">
+                    <span class="dashicons dashicons-yes-alt" style="color:#00a32a;flex-shrink:0;"></span>
+                    <span class="title">Your site can communicate with WordPress.org</span>
+                    <span class="badge green">Good</span>
+                    <span class="icon"></span>
+                  </button>
+                </div>
+                <div class="health-check-accordion-panel" hidden>
+                  <p>Communicating with the WordPress servers is used to check for new versions, and to both install and update WordPress core, themes, and plugins.</p>
+                </div>
+              </div>
+
+              <div class="health-check-accordion">
+                <div class="health-check-accordion-heading">
+                  <button aria-expanded="false" class="health-check-accordion-trigger" type="button" onclick="var p=this.parentElement.nextElementSibling;var ex=this.getAttribute('aria-expanded')==='true';this.setAttribute('aria-expanded',!ex);p.hidden=ex;">
+                    <span class="dashicons dashicons-yes-alt" style="color:#00a32a;flex-shrink:0;"></span>
+                    <span class="title">Your site is using HTTPS</span>
+                    <span class="badge green">Good</span>
+                    <span class="icon"></span>
+                  </button>
+                </div>
+                <div class="health-check-accordion-panel" hidden>
+                  <p>Your website is using an active HTTPS connection. All data is encrypted before being sent to or from your website.</p>
+                </div>
+              </div>
+
+              <div class="health-check-accordion">
+                <div class="health-check-accordion-heading">
+                  <button aria-expanded="false" class="health-check-accordion-trigger" type="button" onclick="var p=this.parentElement.nextElementSibling;var ex=this.getAttribute('aria-expanded')==='true';this.setAttribute('aria-expanded',!ex);p.hidden=ex;">
+                    <span class="dashicons dashicons-yes-alt" style="color:#00a32a;flex-shrink:0;"></span>
+                    <span class="title">The REST API is available</span>
+                    <span class="badge green">Good</span>
+                    <span class="icon"></span>
+                  </button>
+                </div>
+                <div class="health-check-accordion-panel" hidden>
+                  <p>The REST API is one way that WordPress and other applications communicate with the server. For example, the block editor screen relies on the REST API to display and save your posts and pages.</p>
+                </div>
+              </div>
+
+              <div class="health-check-accordion">
+                <div class="health-check-accordion-heading">
+                  <button aria-expanded="false" class="health-check-accordion-trigger" type="button" onclick="var p=this.parentElement.nextElementSibling;var ex=this.getAttribute('aria-expanded')==='true';this.setAttribute('aria-expanded',!ex);p.hidden=ex;">
+                    <span class="dashicons dashicons-yes-alt" style="color:#00a32a;flex-shrink:0;"></span>
+                    <span class="title">Scheduled events are running</span>
+                    <span class="badge green">Good</span>
+                    <span class="icon"></span>
+                  </button>
+                </div>
+                <div class="health-check-accordion-panel" hidden>
+                  <p>Scheduled events are what periodically checks for and installs updates in the background. They also manage other background tasks that WordPress relies on.</p>
+                </div>
+              </div>
+
+              <div class="health-check-accordion">
+                <div class="health-check-accordion-heading">
+                  <button aria-expanded="false" class="health-check-accordion-trigger" type="button" onclick="var p=this.parentElement.nextElementSibling;var ex=this.getAttribute('aria-expanded')==='true';this.setAttribute('aria-expanded',!ex);p.hidden=ex;">
+                    <span class="dashicons dashicons-yes-alt" style="color:#00a32a;flex-shrink:0;"></span>
+                    <span class="title">HTTP requests seem to be working as expected</span>
+                    <span class="badge green">Good</span>
+                    <span class="icon"></span>
+                  </button>
+                </div>
+                <div class="health-check-accordion-panel" hidden>
+                  <p>It is possible for site components to make HTTP requests to the site itself. This is used for features like the plugin and theme editors, as well as verifying plugin compatibility and similar tasks.</p>
+                </div>
+              </div>
+
+              <div class="health-check-accordion">
+                <div class="health-check-accordion-heading">
+                  <button aria-expanded="false" class="health-check-accordion-trigger" type="button" onclick="var p=this.parentElement.nextElementSibling;var ex=this.getAttribute('aria-expanded')==='true';this.setAttribute('aria-expanded',!ex);p.hidden=ex;">
+                    <span class="dashicons dashicons-yes-alt" style="color:#00a32a;flex-shrink:0;"></span>
+                    <span class="title">Debugging is not enabled</span>
+                    <span class="badge green">Good</span>
+                    <span class="icon"></span>
+                  </button>
+                </div>
+                <div class="health-check-accordion-panel" hidden>
+                  <p>The value, <code>WP_DEBUG</code>, is set to <code>false</code>. This is the expected value for a production site to avoid exposing debug information to visitors.</p>
+                </div>
+              </div>
+
+              <div class="health-check-accordion">
+                <div class="health-check-accordion-heading">
+                  <button aria-expanded="false" class="health-check-accordion-trigger" type="button" onclick="var p=this.parentElement.nextElementSibling;var ex=this.getAttribute('aria-expanded')==='true';this.setAttribute('aria-expanded',!ex);p.hidden=ex;">
+                    <span class="dashicons dashicons-yes-alt" style="color:#00a32a;flex-shrink:0;"></span>
+                    <span class="title">Background updates are working</span>
+                    <span class="badge green">Good</span>
+                    <span class="icon"></span>
+                  </button>
+                </div>
+                <div class="health-check-accordion-panel" hidden>
+                  <p>Background updates ensure you always have the latest security and bug fixes. They require that your site can communicate with WordPress.org and that file modifications are allowed.</p>
+                </div>
+              </div>
+
+              <div class="health-check-accordion">
+                <div class="health-check-accordion-heading">
+                  <button aria-expanded="false" class="health-check-accordion-trigger" type="button" onclick="var p=this.parentElement.nextElementSibling;var ex=this.getAttribute('aria-expanded')==='true';this.setAttribute('aria-expanded',!ex);p.hidden=ex;">
+                    <span class="dashicons dashicons-yes-alt" style="color:#00a32a;flex-shrink:0;"></span>
+                    <span class="title">Plugin and theme auto-updates configured correctly</span>
+                    <span class="badge green">Good</span>
+                    <span class="icon"></span>
+                  </button>
+                </div>
+                <div class="health-check-accordion-panel" hidden>
+                  <p>Auto-updates for plugins and themes are configured correctly on your site. These automatic updates help keep your site safe.</p>
+                </div>
+              </div>
+
+              <div class="health-check-accordion">
+                <div class="health-check-accordion-heading">
+                  <button aria-expanded="false" class="health-check-accordion-trigger" type="button" onclick="var p=this.parentElement.nextElementSibling;var ex=this.getAttribute('aria-expanded')==='true';this.setAttribute('aria-expanded',!ex);p.hidden=ex;">
+                    <span class="dashicons dashicons-yes-alt" style="color:#00a32a;flex-shrink:0;"></span>
+                    <span class="title">Page cache is detected and working properly</span>
+                    <span class="badge green">Good</span>
+                    <span class="icon"></span>
+                  </button>
+                </div>
+                <div class="health-check-accordion-panel" hidden>
+                  <p>Page caching helps reduce the time it takes to render pages for visitors. A page caching solution was detected on your site and is working properly.</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+          </div>
+          <!-- End Status Tab -->
+
+          <!-- Info Tab -->
+          <div id="health-check-info-tab" class="health-check-tab-content" aria-hidden="true">
+          <div class="wrap health-check-body" style="padding-top:20px;">
+
+            <p style="margin:0 0 20px;color:#646970;">This page can show you every detail about the configuration of your WordPress installation. For any information that you may need to share with a support representative, you can use the button below to copy all of the information to your clipboard.</p>
+            <div style="margin-bottom:20px;">
+              <button class="button" type="button" onclick="return false;">Copy site info to clipboard</button>
+            </div>
+
+            <!-- WordPress -->
+            <h3 class="health-check-accordion-heading" style="margin-top:0;">
+              <button aria-expanded="false" class="health-check-accordion-trigger" type="button" style="display:flex;align-items:center;width:100%;padding:12px 16px;background:#fff;border:1px solid #c3c4c7;cursor:pointer;text-align:left;font-size:14px;gap:8px;" onclick="var p=this.parentElement.nextElementSibling;var ex=this.getAttribute('aria-expanded')==='true';this.setAttribute('aria-expanded',!ex);p.hidden=ex;">
+                <span class="title" style="flex:1;font-weight:600;color:#1d2327;">WordPress</span>
+                <span class="icon" style="width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:5px solid #50575e;"></span>
+              </button>
+            </h3>
+            <div hidden>
+              <table class="widefat striped" role="presentation">
+                <tbody>
+                  <tr><th>Version</th><td>6.8.2</td></tr>
+                  <tr><th>Site URL</th><td>https://flavorstudio.flavor-studio.com</td></tr>
+                  <tr><th>Home URL</th><td>https://flavorstudio.flavor-studio.com</td></tr>
+                  <tr><th>Multisite</th><td>No</td></tr>
+                  <tr><th>User count</th><td>3</td></tr>
+                  <tr><th>Permalink structure</th><td>/%postname%/</td></tr>
+                  <tr><th>Is this site using HTTPS?</th><td>Yes</td></tr>
+                  <tr><th>Can anyone register on this site?</th><td>No</td></tr>
+                  <tr><th>Default comment status</th><td>open</td></tr>
+                  <tr><th>Timezone</th><td>America/New_York</td></tr>
+                  <tr><th>Date format</th><td>F j, Y</td></tr>
+                  <tr><th>Time format</th><td>g:i a</td></tr>
+                  <tr><th>Site Language</th><td>en_US</td></tr>
+                  <tr><th>Environment type</th><td>production</td></tr>
+                  <tr><th>Debug mode</th><td>Disabled</td></tr>
+                  <tr><th>WP_DEBUG_LOG</th><td>Disabled</td></tr>
+                  <tr><th>WP_DEBUG_DISPLAY</th><td>Disabled</td></tr>
+                  <tr><th>SCRIPT_DEBUG</th><td>Disabled</td></tr>
+                  <tr><th>WP_CACHE</th><td>Enabled</td></tr>
+                  <tr><th>CONCATENATE_SCRIPTS</th><td>Undefined</td></tr>
+                  <tr><th>COMPRESS_SCRIPTS</th><td>Undefined</td></tr>
+                  <tr><th>COMPRESS_CSS</th><td>Undefined</td></tr>
+                  <tr><th>WP_ENVIRONMENT_TYPE</th><td>production</td></tr>
+                  <tr><th>DB_CHARSET</th><td>utf8mb4</td></tr>
+                  <tr><th>DB_COLLATE</th><td>Undefined</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Directories and Sizes -->
+            <h3 class="health-check-accordion-heading">
+              <button aria-expanded="false" class="health-check-accordion-trigger" type="button" style="display:flex;align-items:center;width:100%;padding:12px 16px;background:#fff;border:1px solid #c3c4c7;cursor:pointer;text-align:left;font-size:14px;gap:8px;margin-top:-1px;" onclick="var p=this.parentElement.nextElementSibling;var ex=this.getAttribute('aria-expanded')==='true';this.setAttribute('aria-expanded',!ex);p.hidden=ex;">
+                <span class="title" style="flex:1;font-weight:600;color:#1d2327;">Directories and Sizes</span>
+                <span class="icon" style="width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:5px solid #50575e;"></span>
+              </button>
+            </h3>
+            <div hidden>
+              <table class="widefat striped" role="presentation">
+                <tbody>
+                  <tr><th>WordPress directory location</th><td>/home/flavorstudio/public_html/</td></tr>
+                  <tr><th>WordPress directory size</th><td>68.42 MB</td></tr>
+                  <tr><th>Uploads directory location</th><td>/home/flavorstudio/public_html/wp-content/uploads</td></tr>
+                  <tr><th>Uploads directory size</th><td>214.87 MB</td></tr>
+                  <tr><th>Themes directory location</th><td>/home/flavorstudio/public_html/wp-content/themes</td></tr>
+                  <tr><th>Themes directory size</th><td>18.36 MB</td></tr>
+                  <tr><th>Plugins directory location</th><td>/home/flavorstudio/public_html/wp-content/plugins</td></tr>
+                  <tr><th>Plugins directory size</th><td>42.19 MB</td></tr>
+                  <tr><th>Database size</th><td>28.45 MB</td></tr>
+                  <tr><th>Total installation size</th><td>372.29 MB</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Active Theme -->
+            <h3 class="health-check-accordion-heading">
+              <button aria-expanded="false" class="health-check-accordion-trigger" type="button" style="display:flex;align-items:center;width:100%;padding:12px 16px;background:#fff;border:1px solid #c3c4c7;cursor:pointer;text-align:left;font-size:14px;gap:8px;margin-top:-1px;" onclick="var p=this.parentElement.nextElementSibling;var ex=this.getAttribute('aria-expanded')==='true';this.setAttribute('aria-expanded',!ex);p.hidden=ex;">
+                <span class="title" style="flex:1;font-weight:600;color:#1d2327;">Active Theme</span>
+                <span class="icon" style="width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:5px solid #50575e;"></span>
+              </button>
+            </h3>
+            <div hidden>
+              <table class="widefat striped" role="presentation">
+                <tbody>
+                  <tr><th>Name</th><td>Twenty Twenty-Five (flavor-flavor-flavor-flavor)</td></tr>
+                  <tr><th>Version</th><td>1.1 (Latest version: 1.1)</td></tr>
+                  <tr><th>Author</th><td>the WordPress team</td></tr>
+                  <tr><th>Author website</th><td>https://wordpress.org</td></tr>
+                  <tr><th>Parent theme</th><td>None</td></tr>
+                  <tr><th>Theme features</th><td>Block Editor Styles, Wide Alignment, Editor Style, Appearance Tools, Border, Color, Custom, Default Layouts, Dimensions, Editor Font Sizes, Link Color, Spacing, Typography, Block Template Parts, Responsive Embeds, Template Editing</td></tr>
+                  <tr><th>Theme directory location</th><td>/home/flavorstudio/public_html/wp-content/themes/flavor-flavor-flavor-flavor</td></tr>
+                  <tr><th>Auto-update</th><td>Enabled</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Active Plugins -->
+            <h3 class="health-check-accordion-heading">
+              <button aria-expanded="false" class="health-check-accordion-trigger" type="button" style="display:flex;align-items:center;width:100%;padding:12px 16px;background:#fff;border:1px solid #c3c4c7;cursor:pointer;text-align:left;font-size:14px;gap:8px;margin-top:-1px;" onclick="var p=this.parentElement.nextElementSibling;var ex=this.getAttribute('aria-expanded')==='true';this.setAttribute('aria-expanded',!ex);p.hidden=ex;">
+                <span class="title" style="flex:1;font-weight:600;color:#1d2327;">Active Plugins (5)</span>
+                <span class="icon" style="width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:5px solid #50575e;"></span>
+              </button>
+            </h3>
+            <div hidden>
+              <table class="widefat striped" role="presentation">
+                <tbody>
+                  <tr><th>Akismet Anti-spam: Spam Protection</th><td>Version 5.3.4 by Automattic | Auto-updates enabled</td></tr>
+                  <tr><th>Contact Form 7</th><td>Version 6.0.5 by Takayuki Miyoshi | Auto-updates enabled</td></tr>
+                  <tr><th>Yoast SEO</th><td>Version 24.5 by Team Yoast | Auto-updates enabled</td></tr>
+                  <tr><th>WP Super Cache</th><td>Version 1.12.4 by Automattic | Auto-updates enabled</td></tr>
+                  <tr><th>UpdraftPlus - Backup/Restore</th><td>Version 1.24.12 by UpdraftPlus.Com, DavidAnderson | Auto-updates enabled</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Inactive Plugins -->
+            <h3 class="health-check-accordion-heading">
+              <button aria-expanded="false" class="health-check-accordion-trigger" type="button" style="display:flex;align-items:center;width:100%;padding:12px 16px;background:#fff;border:1px solid #c3c4c7;cursor:pointer;text-align:left;font-size:14px;gap:8px;margin-top:-1px;" onclick="var p=this.parentElement.nextElementSibling;var ex=this.getAttribute('aria-expanded')==='true';this.setAttribute('aria-expanded',!ex);p.hidden=ex;">
+                <span class="title" style="flex:1;font-weight:600;color:#1d2327;">Inactive Plugins (1)</span>
+                <span class="icon" style="width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:5px solid #50575e;"></span>
+              </button>
+            </h3>
+            <div hidden>
+              <table class="widefat striped" role="presentation">
+                <tbody>
+                  <tr><th>Classic Editor</th><td>Version 1.6.5 by WordPress Contributors | Auto-updates disabled</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Media Handling -->
+            <h3 class="health-check-accordion-heading">
+              <button aria-expanded="false" class="health-check-accordion-trigger" type="button" style="display:flex;align-items:center;width:100%;padding:12px 16px;background:#fff;border:1px solid #c3c4c7;cursor:pointer;text-align:left;font-size:14px;gap:8px;margin-top:-1px;" onclick="var p=this.parentElement.nextElementSibling;var ex=this.getAttribute('aria-expanded')==='true';this.setAttribute('aria-expanded',!ex);p.hidden=ex;">
+                <span class="title" style="flex:1;font-weight:600;color:#1d2327;">Media Handling</span>
+                <span class="icon" style="width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:5px solid #50575e;"></span>
+              </button>
+            </h3>
+            <div hidden>
+              <table class="widefat striped" role="presentation">
+                <tbody>
+                  <tr><th>Active editor</th><td>WP_Image_Editor_Imagick</td></tr>
+                  <tr><th>ImageMagick version number</th><td>1809</td></tr>
+                  <tr><th>ImageMagick version string</th><td>ImageMagick 6.9.13-18 Q16 x86_64</td></tr>
+                  <tr><th>Imagick version</th><td>3.7.0</td></tr>
+                  <tr><th>File uploads</th><td>Enabled</td></tr>
+                  <tr><th>Max size of post data allowed</th><td>128 MB</td></tr>
+                  <tr><th>Max size of an uploaded file</th><td>128 MB</td></tr>
+                  <tr><th>Max effective file size</th><td>128 MB</td></tr>
+                  <tr><th>Max number of files allowed</th><td>20</td></tr>
+                  <tr><th>GD version</th><td>bundled (2.1.0 compatible)</td></tr>
+                  <tr><th>GD supported file formats</th><td>GIF, JPEG, PNG, WebP, BMP, AVIF, TGA</td></tr>
+                  <tr><th>Ghostscript version</th><td>10.02.1</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Server -->
+            <h3 class="health-check-accordion-heading">
+              <button aria-expanded="false" class="health-check-accordion-trigger" type="button" style="display:flex;align-items:center;width:100%;padding:12px 16px;background:#fff;border:1px solid #c3c4c7;cursor:pointer;text-align:left;font-size:14px;gap:8px;margin-top:-1px;" onclick="var p=this.parentElement.nextElementSibling;var ex=this.getAttribute('aria-expanded')==='true';this.setAttribute('aria-expanded',!ex);p.hidden=ex;">
+                <span class="title" style="flex:1;font-weight:600;color:#1d2327;">Server</span>
+                <span class="icon" style="width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:5px solid #50575e;"></span>
+              </button>
+            </h3>
+            <div hidden>
+              <table class="widefat striped" role="presentation">
+                <tbody>
+                  <tr><th>Server architecture</th><td>Linux 5.15.0-97-generic x86_64</td></tr>
+                  <tr><th>Web server</th><td>Apache/2.4.58</td></tr>
+                  <tr><th>PHP version</th><td>8.2.15 (Supports 64bit values)</td></tr>
+                  <tr><th>PHP SAPI</th><td>litespeed</td></tr>
+                  <tr><th>PHP max input variables</th><td>5000</td></tr>
+                  <tr><th>PHP time limit</th><td>300</td></tr>
+                  <tr><th>PHP memory limit</th><td>512M</td></tr>
+                  <tr><th>Max input time</th><td>60</td></tr>
+                  <tr><th>Upload max filesize</th><td>128M</td></tr>
+                  <tr><th>PHP post max size</th><td>128M</td></tr>
+                  <tr><th>cURL version</th><td>8.5.0, OpenSSL/3.2.1</td></tr>
+                  <tr><th>SUHOSIN installed</th><td>No</td></tr>
+                  <tr><th>Is the Imagick library available?</th><td>Yes</td></tr>
+                  <tr><th>Are .htaccess rules in place?</th><td>Yes</td></tr>
+                  <tr><th>Is the mbstring extension loaded?</th><td>Yes</td></tr>
+                  <tr><th>UTF8MB4 is supported</th><td>Yes</td></tr>
+                  <tr><th>Is the intl extension loaded?</th><td>Yes</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Database -->
+            <h3 class="health-check-accordion-heading">
+              <button aria-expanded="false" class="health-check-accordion-trigger" type="button" style="display:flex;align-items:center;width:100%;padding:12px 16px;background:#fff;border:1px solid #c3c4c7;cursor:pointer;text-align:left;font-size:14px;gap:8px;margin-top:-1px;" onclick="var p=this.parentElement.nextElementSibling;var ex=this.getAttribute('aria-expanded')==='true';this.setAttribute('aria-expanded',!ex);p.hidden=ex;">
+                <span class="title" style="flex:1;font-weight:600;color:#1d2327;">Database</span>
+                <span class="icon" style="width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:5px solid #50575e;"></span>
+              </button>
+            </h3>
+            <div hidden>
+              <table class="widefat striped" role="presentation">
+                <tbody>
+                  <tr><th>Extension</th><td>mysqli</td></tr>
+                  <tr><th>Server version</th><td>8.0.35 - MySQL Community Server - GPL</td></tr>
+                  <tr><th>Client version</th><td>mysqlnd 8.2.15</td></tr>
+                  <tr><th>Database prefix</th><td>wp_</td></tr>
+                  <tr><th>Database charset</th><td>utf8mb4</td></tr>
+                  <tr><th>Database collation</th><td>utf8mb4_unicode_520_ci</td></tr>
+                  <tr><th>Max allowed packet size</th><td>67108864 (64 MB)</td></tr>
+                  <tr><th>Max connections number</th><td>151</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- WordPress Constants -->
+            <h3 class="health-check-accordion-heading">
+              <button aria-expanded="false" class="health-check-accordion-trigger" type="button" style="display:flex;align-items:center;width:100%;padding:12px 16px;background:#fff;border:1px solid #c3c4c7;cursor:pointer;text-align:left;font-size:14px;gap:8px;margin-top:-1px;" onclick="var p=this.parentElement.nextElementSibling;var ex=this.getAttribute('aria-expanded')==='true';this.setAttribute('aria-expanded',!ex);p.hidden=ex;">
+                <span class="title" style="flex:1;font-weight:600;color:#1d2327;">WordPress Constants</span>
+                <span class="icon" style="width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:5px solid #50575e;"></span>
+              </button>
+            </h3>
+            <div hidden>
+              <table class="widefat striped" role="presentation">
+                <tbody>
+                  <tr><th>ABSPATH</th><td>/home/flavorstudio/public_html/</td></tr>
+                  <tr><th>WP_HOME</th><td>Undefined</td></tr>
+                  <tr><th>WP_SITEURL</th><td>Undefined</td></tr>
+                  <tr><th>WP_CONTENT_DIR</th><td>/home/flavorstudio/public_html/wp-content</td></tr>
+                  <tr><th>WP_PLUGIN_DIR</th><td>/home/flavorstudio/public_html/wp-content/plugins</td></tr>
+                  <tr><th>WP_MEMORY_LIMIT</th><td>256M</td></tr>
+                  <tr><th>WP_MAX_MEMORY_LIMIT</th><td>512M</td></tr>
+                  <tr><th>WP_DEBUG</th><td>Disabled</td></tr>
+                  <tr><th>WP_DEBUG_DISPLAY</th><td>Disabled</td></tr>
+                  <tr><th>WP_DEBUG_LOG</th><td>Disabled</td></tr>
+                  <tr><th>WP_CACHE</th><td>Enabled</td></tr>
+                  <tr><th>CONCATENATE_SCRIPTS</th><td>Undefined</td></tr>
+                  <tr><th>COMPRESS_SCRIPTS</th><td>Undefined</td></tr>
+                  <tr><th>COMPRESS_CSS</th><td>Undefined</td></tr>
+                  <tr><th>WP_ENVIRONMENT_TYPE</th><td>production</td></tr>
+                  <tr><th>WP_AUTO_UPDATE_CORE</th><td>true</td></tr>
+                  <tr><th>DISALLOW_FILE_EDIT</th><td>Undefined</td></tr>
+                  <tr><th>DISALLOW_FILE_MODS</th><td>Undefined</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Filesystem Permissions -->
+            <h3 class="health-check-accordion-heading">
+              <button aria-expanded="false" class="health-check-accordion-trigger" type="button" style="display:flex;align-items:center;width:100%;padding:12px 16px;background:#fff;border:1px solid #c3c4c7;cursor:pointer;text-align:left;font-size:14px;gap:8px;margin-top:-1px;" onclick="var p=this.parentElement.nextElementSibling;var ex=this.getAttribute('aria-expanded')==='true';this.setAttribute('aria-expanded',!ex);p.hidden=ex;">
+                <span class="title" style="flex:1;font-weight:600;color:#1d2327;">Filesystem Permissions</span>
+                <span class="icon" style="width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:5px solid #50575e;"></span>
+              </button>
+            </h3>
+            <div hidden>
+              <table class="widefat striped" role="presentation">
+                <tbody>
+                  <tr><th>The main WordPress directory</th><td>Writable</td></tr>
+                  <tr><th>The wp-content directory</th><td>Writable</td></tr>
+                  <tr><th>The uploads directory</th><td>Writable</td></tr>
+                  <tr><th>The plugins directory</th><td>Writable</td></tr>
+                  <tr><th>The themes directory</th><td>Writable</td></tr>
+                  <tr><th>The mu-plugins directory</th><td>Writable</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+          </div>
+          </div>
+          <!-- End Info Tab -->
+          <div class="clear"></div>
+        </div>
+        <div class="clear"></div>
+      </div>
+      <div class="clear"></div>
+      <div id="wpfooter" role="contentinfo"><p id="footer-left" class="alignleft"><span id="footer-thankyou">Thank you for creating with <a href="https://wordpress.org/">WordPress</a>.</span></p><p id="footer-upgrade" class="alignright">Version 6.8.2</p><div class="clear"></div></div>
+    </div>
+    <div class="clear"></div>
+  </div>
+<script src="./admin-interactions.js"></script>
+</body>
+</html>

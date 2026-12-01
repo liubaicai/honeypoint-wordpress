@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How We Improved Core Web Vitals Across Our Platform – Flavor Studio</title>
+<meta name="generator" content="WordPress 6.8.2" />
+<link rel="alternate" type="application/rss+xml" title="Flavor Studio &raquo; Feed" href="../feed/index.xml" />
+<link rel="alternate" type="application/rss+xml" title="Flavor Studio &raquo; Comments Feed" href="../feed/index.xml" />
+<link rel="canonical" href="https://flavorstudio.com/blog/core-web-vitals/" />
+<link rel="icon" href="../assets/wp-content/themes/twentytwentyfour/assets/images/icon-message.webp" sizes="32x32" />
+<link rel="icon" href="../assets/wp-content/themes/twentytwentyfour/assets/images/icon-message.webp" sizes="192x192" />
+<link rel="apple-touch-icon" href="../assets/wp-content/themes/twentytwentyfour/assets/images/icon-message.webp" />
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="single single-post postid-128 single-format-standard wp-custom-logo">
+
+<!-- HEADER -->
+<header class="site-header">
+	<div class="inner">
+		<div class="site-brand">
+			<div class="site-logo">
+				<a href="../">
+					<img src="../assets/wp-content/themes/twentytwentyfour/assets/images/icon-message.webp" alt="Flavor Studio" width="60" height="60">
+				</a>
+			</div>
+			<div class="site-title"><a href="../">Flavor Studio</a></div>
+		</div>
+		<nav class="site-nav" aria-label="Main navigation">
+			<ul>
+				<li><a href="../about.html">About</a></li>
+				<li><a href="../services.html">Services</a></li>
+				<li><a href="../portfolio.html">Portfolio</a></li>
+				<li><a href="../blog.html">Blog</a></li>
+				<li><a href="../contact.html">Contact</a></li>
+			</ul>
+		</nav>
+	</div>
+</header>
+
+<!-- MAIN -->
+<main id="content">
+
+<section class="single-header">
+	<div class="inner">
+		<div class="featured-image">
+			<img src="../assets/wp-content/themes/twentytwentyfour/assets/images/building-exterior.webp" alt="Building exterior in Toronto, Canada">
+		</div>
+		<h1>How We Improved Core Web Vitals Across Our Platform</h1>
+		<p class="post-meta-line"><time datetime="2026-03-24">March 24, 2026</time> — James Carter · <a href="../blog.html">Design</a>, <a href="../blog.html">Performance</a></p>
+	</div>
+</section>
+
+<section class="single-content">
+	<div class="inner">
+		<p>When we first audited our platform's performance in early 2025, the numbers were sobering. Largest Contentful Paint hovered around 4.2 seconds on mobile, First Input Delay spiked during peak traffic, and Cumulative Layout Shift was well above the "good" threshold. For a design-forward agency that preaches digital excellence, the irony wasn't lost on us.</p>
+
+		<h2>Identifying the bottlenecks</h2>
+		<p>Our engineering team began with a comprehensive audit using Lighthouse and Chrome User Experience Report (CrUX) data. The findings pointed to three primary culprits:</p>
+		<ul>
+			<li>Unoptimized hero images loading at full resolution on every viewport.</li>
+			<li>Render-blocking CSS and JavaScript bundles exceeding 300 KB.</li>
+			<li>Third-party analytics tags firing synchronously during initial page load.</li>
+		</ul>
+
+		<h2>Image optimization at scale</h2>
+		<p>We migrated all imagery to next-gen formats — WebP with AVIF fallbacks — and implemented responsive <code>srcset</code> attributes so browsers could pick the best size automatically. Combined with lazy loading for below-the-fold assets, LCP dropped by 1.8 seconds almost overnight.</p>
+
+		<blockquote>
+			<p>"Performance is not a feature you add later. It's a fundamental constraint you design around from the start."</p>
+		</blockquote>
+
+		<h2>Eliminating render-blocking resources</h2>
+		<p>We inlined critical CSS for the above-the-fold content and deferred everything else. JavaScript was split into smaller chunks with dynamic imports, reducing the main bundle to under 50 KB. Service workers were introduced to cache static assets aggressively, letting repeat visitors experience near-instant loads.</p>
+
+		<h2>Results after six months</h2>
+		<p>The numbers speak for themselves. LCP fell to 1.4 seconds, FID consistently stayed under 50 ms, and CLS dropped to 0.02. More importantly, organic traffic increased by 23 % as Google's page experience signals began rewarding the improvements.</p>
+
+		<p>The lesson we keep coming back to: investing in performance is investing in your users. Every millisecond counts, and the discipline of measurement-driven optimization pays compounding returns.</p>
+	</div>
+</section>
+
+<div class="post-tags">
+	<div class="inner">
+		<span class="tag">Performance</span>
+		<span class="tag">Web Vitals</span>
+		<span class="tag">Engineering</span>
+	</div>
+</div>
+
+<nav class="post-nav">
+	<div class="inner">
+		<span></span>
+		<a href="./designing-for-accessibility.html">Next: Designing for Accessibility →</a>
+	</div>
+</nav>
+
+<section id="comments" class="comments-area" style="padding: 0 var(--wp--preset--spacing--50) var(--wp--preset--spacing--50);">
+	<div class="inner" style="max-width: 620px; margin: 0 auto;">
+		<h2 class="comments-title">4 thoughts on &ldquo;How We Improved Core Web Vitals Across Our Platform&rdquo;</h2>
+		<ol class="comment-list">
+			<li id="comment-1" class="comment even thread-even depth-1">
+				<article class="comment-body">
+					<footer class="comment-meta">
+						<div class="comment-author vcard">
+							<img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50' viewBox='0 0 50 50'%3E%3Crect width='50' height='50' rx='25' fill='%23dcdcde'/%3E%3Ccircle cx='25' cy='19' r='9' fill='%23787c82'/%3E%3Cpath d='M9 45c2-8 9-13 16-13s14 5 16 13' fill='%23787c82'/%3E%3C/svg%3E" class="avatar avatar-50 photo" width="50" height="50">
+							<b class="fn">Alex Johnson</b> <span class="says">says:</span>
+						</div>
+						<div class="comment-metadata"><time datetime="2026-03-24">March 24, 2026</time></div>
+					</footer>
+					<div class="comment-content"><p>Great breakdown of the optimization process. The LCP improvement is impressive!</p></div>
+					<div class="reply"><a class="comment-reply-link" href="#">Reply</a></div>
+				</article>
+			</li>
+			<li id="comment-2" class="comment odd thread-odd depth-1">
+				<article class="comment-body">
+					<footer class="comment-meta">
+						<div class="comment-author vcard">
+							<img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50' viewBox='0 0 50 50'%3E%3Crect width='50' height='50' rx='25' fill='%23dcdcde'/%3E%3Ccircle cx='25' cy='19' r='9' fill='%23787c82'/%3E%3Cpath d='M9 45c2-8 9-13 16-13s14 5 16 13' fill='%23787c82'/%3E%3C/svg%3E" class="avatar avatar-50 photo" width="50" height="50">
+							<b class="fn">Sarah Kim</b> <span class="says">says:</span>
+						</div>
+						<div class="comment-metadata"><time datetime="2026-03-25">March 25, 2026</time></div>
+					</footer>
+					<div class="comment-content"><p>We've been struggling with CLS issues on our site. The responsive image tips were exactly what we needed.</p></div>
+					<div class="reply"><a class="comment-reply-link" href="#">Reply</a></div>
+				</article>
+			</li>
+			<li id="comment-3" class="comment even thread-even depth-1">
+				<article class="comment-body">
+					<footer class="comment-meta">
+						<div class="comment-author vcard">
+							<img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50' viewBox='0 0 50 50'%3E%3Crect width='50' height='50' rx='25' fill='%23dcdcde'/%3E%3Ccircle cx='25' cy='19' r='9' fill='%23787c82'/%3E%3Cpath d='M9 45c2-8 9-13 16-13s14 5 16 13' fill='%23787c82'/%3E%3C/svg%3E" class="avatar avatar-50 photo" width="50" height="50">
+							<b class="fn">DevOps Dan</b> <span class="says">says:</span>
+						</div>
+						<div class="comment-metadata"><time datetime="2026-03-25">March 25, 2026</time></div>
+					</footer>
+					<div class="comment-content"><p>The service worker caching strategy is smart. Did you use Workbox or roll your own?</p></div>
+					<div class="reply"><a class="comment-reply-link" href="#">Reply</a></div>
+				</article>
+				<ol class="children">
+					<li id="comment-4" class="comment odd depth-2">
+						<article class="comment-body">
+							<footer class="comment-meta">
+								<div class="comment-author vcard">
+									<img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50' viewBox='0 0 50 50'%3E%3Crect width='50' height='50' rx='25' fill='%23dcdcde'/%3E%3Ccircle cx='25' cy='19' r='9' fill='%23787c82'/%3E%3Cpath d='M9 45c2-8 9-13 16-13s14 5 16 13' fill='%23787c82'/%3E%3C/svg%3E" class="avatar avatar-50 photo" width="50" height="50">
+									<b class="fn">James Carter</b> <span class="says">says:</span>
+								</div>
+								<div class="comment-metadata"><time datetime="2026-03-25">March 25, 2026</time></div>
+							</footer>
+							<div class="comment-content"><p>Thanks Dan! We used Workbox with a custom strategy for our API routes.</p></div>
+							<div class="reply"><a class="comment-reply-link" href="#">Reply</a></div>
+						</article>
+					</li>
+				</ol>
+			</li>
+		</ol>
+
+		<div id="respond" class="comment-respond">
+			<h3 id="reply-title" class="comment-reply-title">Leave a Reply</h3>
+			<form action="#" method="post" id="commentform" class="comment-form">
+				<p class="comment-notes"><span id="email-notes">Your email address will not be published.</span> <span class="required-field-message">Required fields are marked <span class="required">*</span></span></p>
+				<p class="comment-form-comment"><label for="comment">Comment <span class="required">*</span></label><textarea id="comment" name="comment" cols="45" rows="8" required="required"></textarea></p>
+				<p class="comment-form-author"><label for="author">Name <span class="required">*</span></label><input id="author" name="author" type="text" size="30" required="required" /></p>
+				<p class="comment-form-email"><label for="email">Email <span class="required">*</span></label><input id="email" name="email" type="email" size="30" required="required" /></p>
+				<p class="comment-form-url"><label for="url">Website</label><input id="url" name="url" type="url" size="30" /></p>
+				<p class="comment-form-cookies-consent"><input id="wp-comment-cookies-consent" name="wp-comment-cookies-consent" type="checkbox" value="yes" /> <label for="wp-comment-cookies-consent">Save my name, email, and website in this browser for the next time I comment.</label></p>
+				<p class="form-submit"><input name="submit" type="submit" id="submit" class="submit wp-block-button__link" value="Post Comment" /></p>
+			</form>
+		</div>
+	</div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+	<div class="inner">
+		<div class="footer-columns">
+			<div class="footer-brand">
+				<div class="footer-logo">
+					<img src="../assets/wp-content/themes/twentytwentyfour/assets/images/icon-message.webp" alt="Flavor Studio" width="20" height="20">
+				</div>
+				<div class="footer-site-title">Flavor Studio</div>
+				<div class="footer-tagline">Creative agency delivering bold brands and digital experiences</div>
+			</div>
+			<div class="footer-spacer"></div>
+			<div class="footer-nav-group">
+				<div class="footer-nav-col">
+					<h2>About</h2>
+					<ul>
+						<li><a href="../about.html">Team</a></li>
+						<li><a href="../about.html">History</a></li>
+						<li><a href="../about.html">Careers</a></li>
+					</ul>
+				</div>
+				<div class="footer-nav-col">
+					<h2>Privacy</h2>
+					<ul>
+						<li><a href="../privacy-policy.html">Privacy Policy</a></li>
+						<li><a href="../privacy-policy.html">Terms and Conditions</a></li>
+						<li><a href="../contact.html">Contact Us</a></li>
+					</ul>
+				</div>
+				<div class="footer-nav-col">
+					<h2>Social</h2>
+					<ul>
+						<li><a href="#">Facebook</a></li>
+						<li><a href="#">Instagram</a></li>
+						<li><a href="#">Twitter/X</a></li>
+					</ul>
+				</div>
+			</div>
+		</div>
+		<div class="footer-bottom">
+			<p>Designed with <a href="https://wordpress.org" rel="nofollow">WordPress</a></p>
+		</div>
+	</div>
+</footer>
+
+</body>
+</html>

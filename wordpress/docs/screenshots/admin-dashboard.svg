@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760" role="img" aria-labelledby="title desc">
+  <title id="title">Admin preview</title>
+  <desc id="desc">Illustrated preview of the static wp-admin dashboard.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#eef2f7"/>
+      <stop offset="100%" stop-color="#dde5ef"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#000000" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="1280" height="760" fill="url(#bg)"/>
+  <g filter="url(#shadow)">
+    <rect x="72" y="44" width="1136" height="672" rx="20" fill="#ffffff"/>
+  </g>
+  <rect x="72" y="44" width="1136" height="54" rx="20" fill="#1d2327"/>
+  <rect x="72" y="98" width="220" height="618" fill="#1d2327"/>
+  <text x="106" y="78" font-family="Arial, sans-serif" font-size="18" fill="#f0f0f1">Dashboard - Flavor Studio</text>
+  <text x="104" y="142" font-family="Arial, sans-serif" font-size="18" fill="#72aee6">Dashboard</text>
+  <text x="104" y="184" font-family="Arial, sans-serif" font-size="18" fill="#f0f0f1">Posts</text>
+  <text x="104" y="226" font-family="Arial, sans-serif" font-size="18" fill="#f0f0f1">Media</text>
+  <text x="104" y="268" font-family="Arial, sans-serif" font-size="18" fill="#f0f0f1">Pages</text>
+  <text x="104" y="310" font-family="Arial, sans-serif" font-size="18" fill="#f0f0f1">Comments</text>
+  <text x="104" y="352" font-family="Arial, sans-serif" font-size="18" fill="#f0f0f1">Appearance</text>
+  <text x="104" y="394" font-family="Arial, sans-serif" font-size="18" fill="#f0f0f1">Plugins</text>
+  <text x="104" y="436" font-family="Arial, sans-serif" font-size="18" fill="#f0f0f1">Users</text>
+  <text x="104" y="478" font-family="Arial, sans-serif" font-size="18" fill="#f0f0f1">Tools</text>
+  <text x="104" y="520" font-family="Arial, sans-serif" font-size="18" fill="#f0f0f1">Settings</text>
+  <text x="330" y="152" font-family="Arial, sans-serif" font-size="34" fill="#1d2327">Dashboard</text>
+  <text x="330" y="186" font-family="Arial, sans-serif" font-size="18" fill="#50575e">Static wp-admin simulation with menus, widgets and dashboard summaries.</text>
+  <rect x="330" y="218" width="260" height="132" rx="18" fill="#f6f7f7" stroke="#dcdcde"/>
+  <rect x="614" y="218" width="260" height="132" rx="18" fill="#f6f7f7" stroke="#dcdcde"/>
+  <rect x="898" y="218" width="260" height="132" rx="18" fill="#f6f7f7" stroke="#dcdcde"/>
+  <text x="356" y="258" font-family="Arial, sans-serif" font-size="18" fill="#50575e">At a Glance</text>
+  <text x="356" y="310" font-family="Arial, sans-serif" font-size="34" fill="#1d2327">24 Pages</text>
+  <text x="640" y="258" font-family="Arial, sans-serif" font-size="18" fill="#50575e">Comments</text>
+  <text x="640" y="310" font-family="Arial, sans-serif" font-size="34" fill="#1d2327">2 Pending</text>
+  <text x="924" y="258" font-family="Arial, sans-serif" font-size="18" fill="#50575e">Updates</text>
+  <text x="924" y="310" font-family="Arial, sans-serif" font-size="34" fill="#1d2327">3 Available</text>
+  <rect x="330" y="380" width="392" height="286" rx="18" fill="#f6f7f7" stroke="#dcdcde"/>
+  <rect x="766" y="380" width="392" height="132" rx="18" fill="#f6f7f7" stroke="#dcdcde"/>
+  <rect x="766" y="534" width="392" height="132" rx="18" fill="#f6f7f7" stroke="#dcdcde"/>
+  <text x="356" y="420" font-family="Arial, sans-serif" font-size="18" fill="#50575e">Quick Draft</text>
+  <rect x="356" y="446" width="340" height="18" rx="9" fill="#dcdcde"/>
+  <rect x="356" y="482" width="340" height="18" rx="9" fill="#dcdcde"/>
+  <rect x="356" y="518" width="300" height="18" rx="9" fill="#dcdcde"/>
+  <rect x="356" y="570" width="120" height="40" rx="20" fill="#2271b1"/>
+  <text x="416" y="596" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#ffffff">Save Draft</text>
+  <text x="792" y="420" font-family="Arial, sans-serif" font-size="18" fill="#50575e">Site Health</text>
+  <rect x="792" y="444" width="188" height="18" rx="9" fill="#72aee6"/>
+  <rect x="792" y="474" width="300" height="12" rx="6" fill="#dcdcde"/>
+  <text x="792" y="574" font-family="Arial, sans-serif" font-size="18" fill="#50575e">Recent Activity</text>
+  <rect x="792" y="598" width="320" height="14" rx="7" fill="#dcdcde"/>
+  <rect x="792" y="624" width="280" height="14" rx="7" fill="#dcdcde"/>
+</svg>

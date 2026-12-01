@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+# 本地覆盖（例如填了真实 syslog 目标的 .env），保留 .env 本身作为模板
+.env.local
+*.local

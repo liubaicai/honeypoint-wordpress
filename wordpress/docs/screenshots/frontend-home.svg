@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760" role="img" aria-labelledby="title desc">
+  <title id="title">Frontend preview</title>
+  <desc id="desc">Illustrated preview of the Flavor Studio frontend homepage.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#f6efe8"/>
+      <stop offset="100%" stop-color="#e8ddd2"/>
+    </linearGradient>
+    <linearGradient id="hero" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#2f241f"/>
+      <stop offset="100%" stop-color="#745846"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#000000" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="1280" height="760" fill="url(#bg)"/>
+  <g filter="url(#shadow)">
+    <rect x="90" y="60" width="1100" height="640" rx="24" fill="#fffdfb"/>
+  </g>
+  <rect x="90" y="60" width="1100" height="62" rx="24" fill="#fbf6f2"/>
+  <circle cx="128" cy="91" r="7" fill="#ee6a5f"/>
+  <circle cx="150" cy="91" r="7" fill="#f4bd4f"/>
+  <circle cx="172" cy="91" r="7" fill="#61c554"/>
+  <text x="640" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#5e4d42">Flavor Studio</text>
+  <text x="150" y="165" font-family="Georgia, serif" font-size="22" fill="#2c221c">FLAVOR STUDIO</text>
+  <text x="760" y="165" font-family="Arial, sans-serif" font-size="18" fill="#5e4d42">About</text>
+  <text x="840" y="165" font-family="Arial, sans-serif" font-size="18" fill="#5e4d42">Services</text>
+  <text x="940" y="165" font-family="Arial, sans-serif" font-size="18" fill="#5e4d42">Portfolio</text>
+  <text x="1055" y="165" font-family="Arial, sans-serif" font-size="18" fill="#5e4d42">Blog</text>
+  <rect x="140" y="200" width="1000" height="230" rx="28" fill="url(#hero)"/>
+  <text x="185" y="282" font-family="Georgia, serif" font-size="58" fill="#fff7ef">Creative agency</text>
+  <text x="185" y="346" font-family="Georgia, serif" font-size="58" fill="#fff7ef">delivering bold brands</text>
+  <text x="185" y="388" font-family="Arial, sans-serif" font-size="22" fill="#eaded4">Static WordPress-inspired presentation with editorial layout and portfolio storytelling.</text>
+  <rect x="185" y="414" width="172" height="48" rx="24" fill="#d8613c"/>
+  <text x="271" y="445" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#ffffff">View Work</text>
+  <rect x="140" y="470" width="315" height="170" rx="24" fill="#f3ece6"/>
+  <rect x="482" y="470" width="315" height="170" rx="24" fill="#f3ece6"/>
+  <rect x="824" y="470" width="315" height="170" rx="24" fill="#f3ece6"/>
+  <rect x="168" y="498" width="260" height="76" rx="18" fill="#d7c6b8"/>
+  <rect x="510" y="498" width="260" height="76" rx="18" fill="#c8d5c2"/>
+  <rect x="852" y="498" width="260" height="76" rx="18" fill="#e3c3b7"/>
+  <text x="168" y="606" font-family="Arial, sans-serif" font-size="24" fill="#2c221c">Brand systems</text>
+  <text x="510" y="606" font-family="Arial, sans-serif" font-size="24" fill="#2c221c">Digital products</text>
+  <text x="852" y="606" font-family="Arial, sans-serif" font-size="24" fill="#2c221c">Editorial content</text>
+</svg>

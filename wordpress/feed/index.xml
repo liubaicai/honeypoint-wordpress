@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+>
+<channel>
+	<title>Flavor Studio</title>
+	<atom:link href="https://flavorstudio.com/feed/" rel="self" type="application/rss+xml" />
+	<link>https://flavorstudio.com</link>
+	<description>Creative agency delivering bold brands and digital experiences</description>
+	<lastBuildDate>Tue, 24 Mar 2026 11:20:00 +0000</lastBuildDate>
+	<language>en-US</language>
+	<sy:updatePeriod>hourly</sy:updatePeriod>
+	<sy:updateFrequency>1</sy:updateFrequency>
+	<generator>https://wordpress.org/?v=6.8.2</generator>
+
+	<item>
+		<title>How We Improved Core Web Vitals Across Our Platform</title>
+		<link>https://flavorstudio.com/blog/core-web-vitals.html</link>
+		<dc:creator><![CDATA[James Carter]]></dc:creator>
+		<pubDate>Tue, 24 Mar 2026 11:20:00 +0000</pubDate>
+		<category><![CDATA[Design]]></category>
+		<category><![CDATA[Performance]]></category>
+		<guid isPermaLink="false">https://flavorstudio.com/?p=128</guid>
+		<description><![CDATA[When we first audited our platform&#8217;s performance in early 2025, the numbers were sobering. Largest Contentful Paint hovered around 4.2 seconds on mobile...]]></description>
+		<content:encoded><![CDATA[<p>When we first audited our platform&#8217;s performance in early 2025, the numbers were sobering. Largest Contentful Paint hovered around 4.2 seconds on mobile, First Input Delay spiked during peak traffic, and Cumulative Layout Shift was well above the &#8220;good&#8221; threshold.</p>]]></content:encoded>
+		<slash:comments>4</slash:comments>
+	</item>
+	<item>
+		<title>Designing for Accessibility: Lessons from the Field</title>
+		<link>https://flavorstudio.com/blog/designing-for-accessibility.html</link>
+		<dc:creator><![CDATA[Jane Mitchell]]></dc:creator>
+		<pubDate>Wed, 18 Mar 2026 09:30:00 +0000</pubDate>
+		<category><![CDATA[Design]]></category>
+		<category><![CDATA[Accessibility]]></category>
+		<guid isPermaLink="false">https://flavorstudio.com/?p=124</guid>
+		<description><![CDATA[Accessibility isn&#8217;t a feature you bolt on at the end of a project. It&#8217;s a design philosophy that shapes every decision from the start.]]></description>
+		<content:encoded><![CDATA[<p>Accessibility isn&#8217;t a feature you bolt on at the end of a project. It&#8217;s a design philosophy that shapes every decision from the start.</p>]]></content:encoded>
+		<slash:comments>2</slash:comments>
+	</item>
+	<item>
+		<title>The Future of Sustainable Architecture in Urban Spaces</title>
+		<link>https://flavorstudio.com/blog/sustainable-architecture.html</link>
+		<dc:creator><![CDATA[Sam Rivera]]></dc:creator>
+		<pubDate>Tue, 10 Mar 2026 14:15:00 +0000</pubDate>
+		<category><![CDATA[Architecture]]></category>
+		<guid isPermaLink="false">https://flavorstudio.com/?p=120</guid>
+		<description><![CDATA[How modern architects are rethinking urban spaces through the lens of sustainability and environmental responsibility.]]></description>
+		<content:encoded><![CDATA[<p>How modern architects are rethinking urban spaces through the lens of sustainability and environmental responsibility.</p>]]></content:encoded>
+		<slash:comments>6</slash:comments>
+	</item>
+	<item>
+		<title>Behind the Scenes: Building a Modern Brand Identity</title>
+		<link>https://flavorstudio.com/blog/modern-brand-identity.html</link>
+		<dc:creator><![CDATA[James Carter]]></dc:creator>
+		<pubDate>Sat, 28 Feb 2026 10:00:00 +0000</pubDate>
+		<category><![CDATA[Branding]]></category>
+		<guid isPermaLink="false">https://flavorstudio.com/?p=116</guid>
+		<description><![CDATA[A look behind the curtain at our process for crafting cohesive brand identities that stand the test of time.]]></description>
+		<content:encoded><![CDATA[<p>A look behind the curtain at our process for crafting cohesive brand identities that stand the test of time.</p>]]></content:encoded>
+		<slash:comments>3</slash:comments>
+	</item>
+	<item>
+		<title>Five Typography Trends Shaping Visual Design in 2026</title>
+		<link>https://flavorstudio.com/blog/typography-trends.html</link>
+		<dc:creator><![CDATA[Jane Mitchell]]></dc:creator>
+		<pubDate>Fri, 20 Feb 2026 08:45:00 +0000</pubDate>
+		<category><![CDATA[Design]]></category>
+		<category><![CDATA[Typography]]></category>
+		<guid isPermaLink="false">https://flavorstudio.com/?p=112</guid>
+		<description><![CDATA[From variable fonts to kinetic type, these are the trends shaping how designers work with text in 2026.]]></description>
+		<content:encoded><![CDATA[<p>From variable fonts to kinetic type, these are the trends shaping how designers work with text in 2026.</p>]]></content:encoded>
+		<slash:comments>5</slash:comments>
+	</item>
+</channel>
+</rss>

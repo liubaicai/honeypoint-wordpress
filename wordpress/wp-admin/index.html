@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr" class="wp-toolbar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard ‹ Flavor Studio — WordPress</title>
+  <link rel="stylesheet" href="../assets/wp-includes/css/dashicons.min.css">
+  <link rel="stylesheet" href="../assets/wp-includes/css/admin-bar.min.css">
+  <link rel="stylesheet" href="../assets/wp-includes/css/buttons.min.css">
+  <link rel="stylesheet" href="../assets/wp-admin/css/common.min.css">
+  <link rel="stylesheet" href="../assets/wp-admin/css/forms.min.css">
+  <link rel="stylesheet" href="../assets/wp-admin/css/admin-menu.min.css">
+  <link rel="stylesheet" href="../assets/wp-admin/css/list-tables.min.css">
+  <link rel="stylesheet" href="../assets/wp-admin/css/dashboard.min.css">
+  <link rel="stylesheet" href="../assets/wp-admin/css/site-health.min.css">
+  <link rel="stylesheet" href="../assets/wp-admin/css/widgets.min.css">
+  <link rel="stylesheet" href="../assets/wp-admin/css/wp-admin.min.css">
+  <link rel="stylesheet" href="./static-override.css">
+</head>
+<body class="wp-admin wp-core-ui js index-php auto-fold admin-bar branch-6-8 version-6-8-2 admin-color-fresh locale-en-us no-customize-support no-svg">
+  <div id="wpadminbar" class="nojq nojs"><div class="quicklinks" id="wp-toolbar" role="navigation" aria-label="Toolbar"><ul role="menu" id="wp-admin-bar-root-default" class="ab-top-menu"><li role="group" id="wp-admin-bar-menu-toggle"><a class="ab-item" role="menuitem" href="#adminmenumain" aria-label="Menu"><span class="ab-icon dashicons dashicons-menu"></span></a></li><li role="group" id="wp-admin-bar-wp-logo" class="menupop"><a class="ab-item" role="menuitem" href="#" aria-expanded="false"><span class="ab-icon" aria-hidden="true"></span><span class="screen-reader-text">About WordPress</span></a><div class="ab-sub-wrapper"><ul role="menu" id="wp-admin-bar-wp-logo-default" class="ab-submenu"><li role="group" id="wp-admin-bar-about"><a class="ab-item" role="menuitem" href="#">About WordPress</a></li><li role="group" id="wp-admin-bar-documentation"><a class="ab-item" role="menuitem" href="#">Documentation</a></li><li role="group" id="wp-admin-bar-support-forums"><a class="ab-item" role="menuitem" href="#">Support</a></li><li role="group" id="wp-admin-bar-feedback"><a class="ab-item" role="menuitem" href="#">Feedback</a></li></ul></div></li><li role="group" id="wp-admin-bar-site-name" class="menupop"><a class="ab-item" role="menuitem" href="#" aria-expanded="false">Flavor Studio</a><div class="ab-sub-wrapper"><ul role="menu" id="wp-admin-bar-site-name-default" class="ab-submenu"><li role="group" id="wp-admin-bar-view-site"><a class="ab-item" role="menuitem" href="../">Visit Site</a></li></ul></div></li><li role="group" id="wp-admin-bar-updates"><a class="ab-item" role="menuitem" href="./update-core.html"><span class="ab-icon dashicons dashicons-update" aria-hidden="true"></span><span class="ab-label">3</span><span class="screen-reader-text updates-available-text">3 updates available</span></a></li><li role="group" id="wp-admin-bar-comments"><a class="ab-item" role="menuitem" href="./comments.html"><span class="ab-icon dashicons dashicons-admin-comments" aria-hidden="true"></span><span class="ab-label awaiting-mod pending-count count-2"><span class="pending-count">2</span></span><span class="screen-reader-text comments-in-moderation-text">2 comments in moderation</span></a></li><li role="group" id="wp-admin-bar-new-content" class="menupop"><a class="ab-item" role="menuitem" href="#" aria-expanded="false"><span class="ab-icon dashicons dashicons-plus" aria-hidden="true"></span><span class="ab-label">New</span></a><div class="ab-sub-wrapper"><ul role="menu" id="wp-admin-bar-new-content-default" class="ab-submenu"><li role="group" id="wp-admin-bar-new-post"><a class="ab-item" role="menuitem" href="#">Post</a></li><li role="group" id="wp-admin-bar-new-media"><a class="ab-item" role="menuitem" href="./media-new.html">Media</a></li><li role="group" id="wp-admin-bar-new-page"><a class="ab-item" role="menuitem" href="#">Page</a></li><li role="group" id="wp-admin-bar-new-user"><a class="ab-item" role="menuitem" href="./user-new.html">User</a></li></ul></div></li></ul><ul role="menu" id="wp-admin-bar-top-secondary" class="ab-top-secondary ab-top-menu"><li role="group" id="wp-admin-bar-search" class="admin-bar-search"><div class="ab-item ab-empty-item" role="menuitem"><form action="#" method="get" id="adminbarsearch"><input class="adminbar-input" name="s" id="adminbar-search" type="text" value="" maxlength="150" placeholder="Search"><label class="screen-reader-text" for="adminbar-search">Search</label><input type="submit" class="adminbar-button" value="Search"></form></div></li><li role="group" id="wp-admin-bar-my-account" class="menupop with-avatar"><a class="ab-item" role="menuitem" href="#" aria-expanded="false">Howdy, James Carter<span class="display-name"></span><span class="wp-admin-bar-avatar"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='52' viewBox='0 0 52 52'%3E%3Crect width='52' height='52' rx='26' fill='%23dcdcde'/%3E%3Ccircle cx='26' cy='20' r='10' fill='%23787c82'/%3E%3Cpath d='M10 47c2-9 10-14 16-14s14 5 16 14' fill='%23787c82'/%3E%3C/svg%3E"></span></a><div class="ab-sub-wrapper"><ul role="menu" id="wp-admin-bar-user-actions" class="ab-submenu"><li role="group" id="wp-admin-bar-user-info"><a class="ab-item" role="menuitem" href="#"><span class="display-name">James Carter</span><span class="username">james@flavorstudio.com</span></a></li><li role="group" id="wp-admin-bar-edit-profile"><a class="ab-item" role="menuitem" href="./profile.html">Edit Profile</a></li><li role="group" id="wp-admin-bar-logout"><a class="ab-item" role="menuitem" href="../wp-login/">Log Out</a></li></ul></div></li></ul></div></div>
+  <div id="wpwrap">
+    <div id="adminmenumain" role="navigation" aria-label="Main menu"><a href="#wpbody-content" class="screen-reader-shortcut">Skip to main content</a><a href="#wp-toolbar" class="screen-reader-shortcut">Skip to toolbar</a><div id="adminmenuback"></div><div id="adminmenuwrap"><ul id="adminmenu"><li class="wp-first-item wp-has-current-submenu wp-menu-open wp-has-submenu menu-top menu-icon-dashboard" id="menu-dashboard"><a href="./index.html" class="wp-has-current-submenu wp-menu-open menu-top"><div class="wp-menu-arrow"><div></div></div><div class="wp-menu-image dashicons-before dashicons-dashboard" aria-hidden="true"><br></div><div class="wp-menu-name">Dashboard</div></a><ul class="wp-submenu wp-submenu-wrap"><li class="wp-submenu-head" aria-hidden="true">Dashboard</li><li class="wp-first-item current"><a href="./index.html" class="current" aria-current="page">Home</a></li><li><a href="./update-core.html">Updates <span class="update-plugins count-3"><span class="plugin-count">3</span></span></a></li></ul></li><li class="wp-not-current-submenu wp-menu-separator" aria-hidden="true"><div class="separator"></div></li><li class="wp-not-current-submenu wp-has-submenu menu-top menu-icon-post" id="menu-posts"><a href="./posts.html" class="wp-not-current-submenu menu-top"><div class="wp-menu-arrow"><div></div></div><div class="wp-menu-image dashicons-before dashicons-admin-post" aria-hidden="true"><br></div><div class="wp-menu-name">Posts</div></a><ul class="wp-submenu wp-submenu-wrap"><li class="wp-submenu-head" aria-hidden="true">Posts</li><li class="wp-first-item"><a href="./posts.html">All Posts</a></li><li><a href="./post-new.html">Add New Post</a></li><li><a href="./categories.html">Categories</a></li><li><a href="./tags.html">Tags</a></li></ul></li><li class="wp-not-current-submenu wp-has-submenu menu-top menu-icon-media" id="menu-media"><a href="./media.html" class="wp-not-current-submenu menu-top"><div class="wp-menu-arrow"><div></div></div><div class="wp-menu-image dashicons-before dashicons-admin-media" aria-hidden="true"><br></div><div class="wp-menu-name">Media</div></a><ul class="wp-submenu wp-submenu-wrap"><li class="wp-submenu-head" aria-hidden="true">Media</li><li class="wp-first-item"><a href="./media.html">Library</a></li><li><a href="./media-new.html">Add New Media File</a></li></ul></li><li class="wp-not-current-submenu wp-has-submenu menu-top menu-icon-page" id="menu-pages"><a href="./pages.html" class="wp-not-current-submenu menu-top"><div class="wp-menu-arrow"><div></div></div><div class="wp-menu-image dashicons-before dashicons-admin-page" aria-hidden="true"><br></div><div class="wp-menu-name">Pages</div></a><ul class="wp-submenu wp-submenu-wrap"><li class="wp-submenu-head" aria-hidden="true">Pages</li><li class="wp-first-item"><a href="./pages.html">All Pages</a></li><li><a href="./page-new.html">Add New Page</a></li></ul></li><li class="wp-not-current-submenu wp-has-submenu menu-top menu-icon-comments" id="menu-comments"><a href="./comments.html" class="wp-not-current-submenu menu-top"><div class="wp-menu-arrow"><div></div></div><div class="wp-menu-image dashicons-before dashicons-admin-comments" aria-hidden="true"><br></div><div class="wp-menu-name">Comments <span class="awaiting-mod count-2"><span class="pending-count" aria-hidden="true">2</span></span></div></a><ul class="wp-submenu wp-submenu-wrap"><li class="wp-submenu-head" aria-hidden="true">Comments</li><li class="wp-first-item"><a href="./comments.html">All Comments</a></li></ul></li><li class="wp-not-current-submenu wp-menu-separator" aria-hidden="true"><div class="separator"></div></li><li class="wp-not-current-submenu wp-has-submenu menu-top menu-icon-appearance" id="menu-appearance"><a href="./themes.html" class="wp-not-current-submenu menu-top"><div class="wp-menu-arrow"><div></div></div><div class="wp-menu-image dashicons-before dashicons-admin-appearance" aria-hidden="true"><br></div><div class="wp-menu-name">Appearance</div></a><ul class="wp-submenu wp-submenu-wrap"><li class="wp-submenu-head" aria-hidden="true">Appearance</li><li class="wp-first-item"><a href="./themes.html">Themes</a></li><li><a href="#">Customize</a></li><li><a href="./widgets.html">Widgets</a></li><li><a href="./nav-menus.html">Menus</a></li><li><a href="./theme-editor.html">Theme File Editor</a></li></ul></li><li class="wp-not-current-submenu wp-has-submenu menu-top menu-icon-plugins" id="menu-plugins"><a href="./plugins.html" class="wp-not-current-submenu menu-top"><div class="wp-menu-arrow"><div></div></div><div class="wp-menu-image dashicons-before dashicons-admin-plugins" aria-hidden="true"><br></div><div class="wp-menu-name">Plugins <span class="update-plugins count-1"><span class="plugin-count">1</span></span></div></a><ul class="wp-submenu wp-submenu-wrap"><li class="wp-submenu-head" aria-hidden="true">Plugins</li><li class="wp-first-item"><a href="./plugins.html">Installed Plugins</a></li><li><a href="./plugin-install.html">Add New Plugin</a></li><li><a href="./plugin-editor.html">Plugin File Editor</a></li></ul></li><li class="wp-not-current-submenu wp-has-submenu menu-top menu-icon-users" id="menu-users"><a href="./users.html" class="wp-not-current-submenu menu-top"><div class="wp-menu-arrow"><div></div></div><div class="wp-menu-image dashicons-before dashicons-admin-users" aria-hidden="true"><br></div><div class="wp-menu-name">Users</div></a><ul class="wp-submenu wp-submenu-wrap"><li class="wp-submenu-head" aria-hidden="true">Users</li><li class="wp-first-item"><a href="./users.html">All Users</a></li><li><a href="./user-new.html">Add New User</a></li><li><a href="./profile.html">Profile</a></li></ul></li><li class="wp-not-current-submenu wp-has-submenu menu-top menu-icon-tools" id="menu-tools"><a href="./tools.html" class="wp-not-current-submenu menu-top"><div class="wp-menu-arrow"><div></div></div><div class="wp-menu-image dashicons-before dashicons-admin-tools" aria-hidden="true"><br></div><div class="wp-menu-name">Tools</div></a><ul class="wp-submenu wp-submenu-wrap"><li class="wp-submenu-head" aria-hidden="true">Tools</li><li class="wp-first-item"><a href="./tools.html">Available Tools</a></li><li><a href="./import.html">Import</a></li><li><a href="./export.html">Export</a></li><li><a href="./site-health.html">Site Health</a></li><li><a href="./export-personal-data.html">Export Personal Data</a></li><li><a href="./erase-personal-data.html">Erase Personal Data</a></li></ul></li><li class="wp-not-current-submenu wp-menu-separator" aria-hidden="true"><div class="separator"></div></li><li class="wp-not-current-submenu wp-has-submenu menu-top menu-icon-settings" id="menu-settings"><a href="./settings.html" class="wp-not-current-submenu menu-top"><div class="wp-menu-arrow"><div></div></div><div class="wp-menu-image dashicons-before dashicons-admin-settings" aria-hidden="true"><br></div><div class="wp-menu-name">Settings</div></a><ul class="wp-submenu wp-submenu-wrap"><li class="wp-submenu-head" aria-hidden="true">Settings</li><li class="wp-first-item"><a href="./settings.html">General</a></li><li><a href="./options-writing.html">Writing</a></li><li><a href="./options-reading.html">Reading</a></li><li><a href="./options-discussion.html">Discussion</a></li><li><a href="./options-media.html">Media</a></li><li><a href="./options-permalink.html">Permalinks</a></li><li><a href="./options-privacy.html">Privacy</a></li></ul></li><li id="collapse-menu" class="hide-if-no-js"><button type="button" id="collapse-button" aria-label="Collapse Main menu" aria-expanded="true"><span class="collapse-button-icon" aria-hidden="true"></span><span class="collapse-button-label">Collapse menu</span></button></li></ul></div></div><div id="wpcontent">
+      <div id="wpbody" role="main">
+        <div id="wpbody-content">
+          <div class="update-nag notice notice-warning inline" style="display:block;"><p><strong>WordPress 6.8.3 is available!</strong> <a href="./update-core.html">Please update now</a>.</p></div>
+          <div id="screen-meta">
+            <div id="contextual-help-wrap" class="hidden" tabindex="-1" aria-label="Contextual Help Tab">
+              <div id="contextual-help-back"></div>
+              <div id="contextual-help-columns">
+                <div class="contextual-help-tabs">
+                  <ul>
+                    <li id="tab-link-overview" class="active"><a href="#tab-panel-overview" aria-controls="tab-panel-overview">Overview</a></li>
+                    <li id="tab-link-navigation"><a href="#tab-panel-navigation" aria-controls="tab-panel-navigation">Navigation</a></li>
+                    <li id="tab-link-layout"><a href="#tab-panel-layout" aria-controls="tab-panel-layout">Layout</a></li>
+                    <li id="tab-link-content"><a href="#tab-panel-content" aria-controls="tab-panel-content">Content</a></li>
+                  </ul>
+                </div>
+                <div class="contextual-help-sidebar">
+                  <p><strong>For more information:</strong></p>
+                  <p><a href="https://wordpress.org/documentation/article/dashboard-screen/">Documentation on Dashboard</a></p>
+                  <p><a href="https://wordpress.org/support/forums/">Support forums</a></p>
+                  <p><a href="https://wordpress.org/documentation/wordpress-version/version-6-8/">Version 6.8.2</a></p>
+                </div>
+                <div class="contextual-help-tabs-wrap">
+                  <div id="tab-panel-overview" class="help-tab-content active">
+                    <p>Welcome to your WordPress Dashboard!</p>
+                    <p>The Dashboard is the first place you will come to every time you log into your site. It is where you will find all your WordPress tools.</p>
+                  </div>
+                  <div id="tab-panel-navigation" class="help-tab-content">
+                    <p>The left-hand navigation menu provides links to all administration screens, with submenu items displayed on hover.</p>
+                  </div>
+                  <div id="tab-panel-layout" class="help-tab-content">
+                    <p>Use Screen Options to show or hide boxes and drag the boxes to reorder your dashboard.</p>
+                  </div>
+                  <div id="tab-panel-content" class="help-tab-content">
+                    <p>The boxes on your Dashboard screen include Welcome, Site Health Status, At a Glance, Activity, Quick Draft, and WordPress Events and News.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div id="screen-options-wrap" class="hidden" tabindex="-1" aria-label="Screen Options Tab">
+              <fieldset class="metabox-prefs"><legend class="screen-reader-text">Screen Elements</legend>
+<label for="wp_welcome_panel-hide"><input class="hide-postbox-tog" name="wp_welcome_panel-hide" type="checkbox" id="wp_welcome_panel-hide" value="wp_welcome_panel" checked> Welcome</label>
+<label for="dashboard_site_health-hide"><input class="hide-postbox-tog" name="dashboard_site_health-hide" type="checkbox" id="dashboard_site_health-hide" value="dashboard_site_health" checked> Site Health Status</label>
+<label for="dashboard_right_now-hide"><input class="hide-postbox-tog" name="dashboard_right_now-hide" type="checkbox" id="dashboard_right_now-hide" value="dashboard_right_now" checked> At a Glance</label>
+<label for="dashboard_activity-hide"><input class="hide-postbox-tog" name="dashboard_activity-hide" type="checkbox" id="dashboard_activity-hide" value="dashboard_activity" checked> Activity</label>
+<label for="dashboard_quick_press-hide"><input class="hide-postbox-tog" name="dashboard_quick_press-hide" type="checkbox" id="dashboard_quick_press-hide" value="dashboard_quick_press" checked> Quick Draft</label>
+<label for="dashboard_primary-hide"><input class="hide-postbox-tog" name="dashboard_primary-hide" type="checkbox" id="dashboard_primary-hide" value="dashboard_primary" checked> WordPress Events and News</label>
+<br class="clear">
+<h6>Screen Layout</h6>
+<fieldset class="columns-prefs"><legend class="screen-reader-text">Number of columns</legend>
+<label><input type="radio" name="screen_columns" value="1"> 1</label>
+<label><input type="radio" name="screen_columns" value="2"> 2</label>
+<label><input type="radio" name="screen_columns" value="3"> 3</label>
+<label><input type="radio" name="screen_columns" value="4" checked> 4</label>
+</fieldset>
+</fieldset>
+            </div>
+          </div>
+
+          <div id="screen-meta-links">
+            <div id="screen-options-link-wrap" class="hide-if-no-js screen-meta-toggle">
+              <button type="button" id="show-settings-link" class="button show-settings" aria-controls="screen-options-wrap" aria-expanded="false">Screen Options</button>
+            </div>
+            <div id="contextual-help-link-wrap" class="hide-if-no-js screen-meta-toggle">
+              <button type="button" id="contextual-help-link" class="button show-settings" aria-controls="contextual-help-wrap" aria-expanded="false">Help</button>
+            </div>
+          </div>
+
+          <div class="wrap">
+            <h1>Dashboard</h1>
+
+            <div id="welcome-panel" class="welcome-panel">
+              <a class="welcome-panel-close" href="#" aria-label="Dismiss the welcome panel">Dismiss</a>
+              <div class="welcome-panel-content">
+                <div class="welcome-panel-header">
+                  <div class="welcome-panel-header-image">
+                    <img src="../assets/wp-admin/images/dashboard-background.svg" alt="" loading="lazy">
+                  </div>
+                  <h2>Welcome to WordPress!</h2>
+                  <p><a href="#">Learn more about the 6.8 version.</a></p>
+                </div>
+                <div class="welcome-panel-column-container">
+                  <div class="welcome-panel-column">
+                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                      <rect width="48" height="48" rx="4" fill="#1E1E1E"></rect>
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M32.0668 17.0854L28.8221 13.9454L18.2008 24.671L16.8983 29.0827L21.4257 27.8309L32.0668 17.0854ZM16 32.75H24V31.25H16V32.75Z" fill="white"></path>
+                    </svg>
+                    <div class="welcome-panel-column-content">
+                      <h3>Author rich content with blocks and patterns</h3>
+                      <p>Block patterns are pre-configured block layouts. Use them to get inspired or create new pages in a flash.</p>
+                      <a href="#">Add a new page</a>
+                    </div>
+                  </div>
+                  <div class="welcome-panel-column">
+                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                      <rect width="48" height="48" rx="4" fill="#1E1E1E"></rect>
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M18 16h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H18a2 2 0 0 1-2-2V18a2 2 0 0 1 2-2zm12 1.5H18a.5.5 0 0 0-.5.5v3h13v-3a.5.5 0 0 0-.5-.5zm.5 5H22v8h8a.5.5 0 0 0 .5-.5v-7.5zm-10 0h-3V30a.5.5 0 0 0 .5.5h2.5v-8z" fill="#fff"></path>
+                    </svg>
+                    <div class="welcome-panel-column-content">
+                      <h3>Start Customizing</h3>
+                      <p>Configure your site’s logo, header, menus, and more in the Customizer.</p>
+                      <a class="load-customize hide-if-no-customize" href="#">Open the Customizer</a>
+                    </div>
+                  </div>
+                  <div class="welcome-panel-column">
+                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                      <rect width="48" height="48" rx="4" fill="#1E1E1E"></rect>
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M31 24a7 7 0 0 1-7 7V17a7 7 0 0 1 7 7zm-7-8a8 8 0 1 1 0 16 8 8 0 0 1 0-16z" fill="#fff"></path>
+                    </svg>
+                    <div class="welcome-panel-column-content">
+                      <h3>Discover a new way to build your site.</h3>
+                      <p>There is a new kind of WordPress theme, called a block theme, that lets you build the site you’ve always wanted with blocks and styles.</p>
+                      <a href="#">Learn about block themes</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="dashboard-widgets-wrap">
+              <div id="dashboard-widgets" class="metabox-holder columns-2">
+                <div id="postbox-container-1" class="postbox-container">
+                  <div class="meta-box-sortables">
+                  <div id="dashboard_site_health" class="postbox">
+                    <div class="postbox-header">
+                      <h2 class="hndle">Site Health Status</h2>
+                      <div class="handle-actions hide-if-no-js">
+                        <button type="button" class="handle-order-higher" aria-disabled="false"><span class="screen-reader-text">Move up</span><span class="order-higher-indicator" aria-hidden="true"></span></button>
+                        <button type="button" class="handle-order-lower" aria-disabled="false"><span class="screen-reader-text">Move down</span><span class="order-lower-indicator" aria-hidden="true"></span></button>
+                        <button type="button" class="handlediv" aria-expanded="true"><span class="screen-reader-text">Toggle panel: Site Health Status</span><span class="toggle-indicator" aria-hidden="true"></span></button>
+                      </div>
+                    </div>
+                    <div class="inside">
+                      <div class="health-check-widget">
+                        <div class="health-check-widget-title-section site-health-progress-wrapper green">
+                          <div class="site-health-progress">
+                            <svg aria-hidden="true" focusable="false" width="100%" height="100%" viewBox="0 0 200 200" version="1.1" xmlns="http://www.w3.org/2000/svg">
+                              <circle r="90" cx="100" cy="100" fill="transparent" stroke-dasharray="565.48" stroke-dashoffset="0"></circle>
+                              <circle id="bar" r="90" cx="100" cy="100" fill="transparent" stroke-dasharray="565.48" stroke-dashoffset="0"></circle>
+                            </svg>
+                            <div class="site-health-progress-label">Good</div>
+                          </div>
+                        </div>
+                        <div class="site-health-details">
+                          <p>Great job! Your site currently passes all site health checks.</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div id="dashboard_right_now" class="postbox">
+                    <div class="postbox-header">
+                      <h2 class="hndle">At a Glance</h2>
+                      <div class="handle-actions hide-if-no-js">
+                        <button type="button" class="handle-order-higher" aria-disabled="false"><span class="screen-reader-text">Move up</span><span class="order-higher-indicator" aria-hidden="true"></span></button>
+                        <button type="button" class="handle-order-lower" aria-disabled="false"><span class="screen-reader-text">Move down</span><span class="order-lower-indicator" aria-hidden="true"></span></button>
+                        <button type="button" class="handlediv" aria-expanded="true"><span class="screen-reader-text">Toggle panel: At a Glance</span><span class="toggle-indicator" aria-hidden="true"></span></button>
+                      </div>
+                    </div>
+                    <div class="inside">
+                      <div class="main">
+                        <ul>
+                          <li class="post-count"><a href="#">12 Posts</a></li>
+                          <li class="page-count"><a href="#">5 Pages</a></li>
+                          <li class="comment-count"><a href="#">18 Comments</a></li>
+                          <li class="comment-mod-count"><a href="#" class="comments-in-moderation-text">2 Comments in moderation</a></li>
+                        </ul>
+                        <p class="search-engines-info"><a href="#">Search engines discouraged</a></p>
+                      </div>
+                      <div class="sub">
+                        <p>WordPress 6.8 running Theme Twenty Twenty-Five.</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div id="dashboard_activity" class="postbox">
+                    <div class="postbox-header">
+                      <h2 class="hndle">Activity</h2>
+                      <div class="handle-actions hide-if-no-js">
+                        <button type="button" class="handle-order-higher" aria-disabled="false"><span class="screen-reader-text">Move up</span><span class="order-higher-indicator" aria-hidden="true"></span></button>
+                        <button type="button" class="handle-order-lower" aria-disabled="false"><span class="screen-reader-text">Move down</span><span class="order-lower-indicator" aria-hidden="true"></span></button>
+                        <button type="button" class="handlediv" aria-expanded="true"><span class="screen-reader-text">Toggle panel: Activity</span><span class="toggle-indicator" aria-hidden="true"></span></button>
+                      </div>
+                    </div>
+                    <div class="inside">
+                      <div id="activity-widget">
+                        <div id="future-posts" class="activity-block">
+                          <h3>Publishing Soon</h3>
+                          <ul>
+                            <li><span>Tomorrow, 9:00 am</span> <a href="#">Spring Campaign Launch</a></li>
+                            <li><span>Mar 28th, 2:00 pm</span> <a href="#">Editor Workflow Notes</a></li>
+                          </ul>
+                        </div>
+                        <div id="published-posts" class="activity-block">
+                          <h3>Recently Published</h3>
+                          <ul>
+                            <li><span>Today, 11:20 am</span> <a href="#">How We Improved Core Web Vitals</a></li>
+                            <li><span>Mar 24th, 4:10 pm</span> <a href="#">A Better Authoring Experience</a></li>
+                          </ul>
+                        </div>
+                        <div id="latest-comments" class="activity-block table-view-list">
+                          <h3>Recent Comments</h3>
+                          <ul id="the-comment-list" data-wp-lists="list:comment">
+                            <li class="comment even thread-even depth-1">
+                              <div class="comment-item">
+                                <img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50' viewBox='0 0 50 50'%3E%3Crect width='50' height='50' rx='25' fill='%23dcdcde'/%3E%3Ccircle cx='25' cy='19' r='9' fill='%23787c82'/%3E%3Cpath d='M9 45c2-8 9-13 16-13s14 5 16 13' fill='%23787c82'/%3E%3C/svg%3E" class="avatar avatar-50 photo" height="50" width="50" loading="lazy">
+                                <div class="dashboard-comment-wrap has-avatar">
+                                  <p class="comment-meta">
+                                    From <cite class="fn"><a href="#">Alex Johnson</a></cite> on <a href="#">How We Improved Core Web Vitals</a>
+                                    <span class="approve">[Approved]</span>
+                                  </p>
+                                  <blockquote><p>Great breakdown. The dashboard layout feels instantly familiar.</p></blockquote>
+                                </div>
+                              </div>
+                            </li>
+                            <li class="comment odd thread-odd depth-1">
+                              <div class="comment-item">
+                                <img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50' viewBox='0 0 50 50'%3E%3Crect width='50' height='50' rx='25' fill='%23dcdcde'/%3E%3Ccircle cx='25' cy='19' r='9' fill='%23787c82'/%3E%3Cpath d='M9 45c2-8 9-13 16-13s14 5 16 13' fill='%23787c82'/%3E%3C/svg%3E" class="avatar avatar-50 photo" height="50" width="50" loading="lazy">
+                                <div class="dashboard-comment-wrap has-avatar">
+                                  <p class="comment-meta">
+                                    From <cite class="fn"><a href="#">Morgan Lee</a></cite> on <a href="#">A Better Authoring Experience</a>
+                                    <span class="pending">[Pending]</span>
+                                  </p>
+                                  <blockquote><p>Please add more details on the toolbar shortcuts.</p></blockquote>
+                                </div>
+                              </div>
+                            </li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  </div>
+                </div>
+
+                <div id="postbox-container-2" class="postbox-container">
+                  <div class="meta-box-sortables">
+                  <div id="dashboard_quick_press" class="postbox">
+                    <div class="postbox-header">
+                      <h2 class="hndle">Quick Draft</h2>
+                      <div class="handle-actions hide-if-no-js">
+                        <button type="button" class="handle-order-higher" aria-disabled="false"><span class="screen-reader-text">Move up</span><span class="order-higher-indicator" aria-hidden="true"></span></button>
+                        <button type="button" class="handle-order-lower" aria-disabled="false"><span class="screen-reader-text">Move down</span><span class="order-lower-indicator" aria-hidden="true"></span></button>
+                        <button type="button" class="handlediv" aria-expanded="true"><span class="screen-reader-text">Toggle panel: Quick Draft</span><span class="toggle-indicator" aria-hidden="true"></span></button>
+                      </div>
+                    </div>
+                    <div class="inside">
+                      <form name="post" action="#" method="post" id="quick-press" class="initial-form hide-if-no-js">
+                        <div class="input-text-wrap" id="title-wrap">
+                          <label for="title">Title</label>
+                          <input type="text" name="post_title" id="title" autocomplete="off">
+                        </div>
+                        <div class="textarea-wrap" id="description-wrap">
+                          <label for="content">Content</label>
+                          <textarea name="content" id="content" placeholder="What's on your mind?" class="mceEditor" rows="3" cols="15" autocomplete="off"></textarea>
+                        </div>
+                        <p class="submit">
+                          <button type="submit" class="button button-primary" id="save-post">Save Draft</button>
+                        </p>
+                      </form>
+                      <div class="drafts">
+                        <p class="view-all"><a href="#">View all drafts</a></p>
+                        <h2 class="hide-if-no-js">Your Recent Drafts</h2>
+                        <ul>
+                          <li>
+                            <div class="draft-title"><a href="#">Homepage copy refresh</a><time datetime="2026-03-24">March 24, 2026</time></div>
+                            <p>Rework the value proposition block and add a clearer CTA.</p>
+                          </li>
+                          <li>
+                            <div class="draft-title"><a href="#">Release note outline</a><time datetime="2026-03-22">March 22, 2026</time></div>
+                            <p>Summarize editor improvements, accessibility fixes, and admin polish.</p>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div id="dashboard_primary" class="postbox">
+                    <div class="postbox-header">
+                      <h2 class="hndle">WordPress Events and News</h2>
+                      <div class="handle-actions hide-if-no-js">
+                        <button type="button" class="handle-order-higher" aria-disabled="false"><span class="screen-reader-text">Move up</span><span class="order-higher-indicator" aria-hidden="true"></span></button>
+                        <button type="button" class="handle-order-lower" aria-disabled="false"><span class="screen-reader-text">Move down</span><span class="order-lower-indicator" aria-hidden="true"></span></button>
+                        <button type="button" class="handlediv" aria-expanded="true"><span class="screen-reader-text">Toggle panel: WordPress Events and News</span><span class="toggle-indicator" aria-hidden="true"></span></button>
+                      </div>
+                    </div>
+                    <div class="inside">
+                      <div class="community-events">
+                        <div class="activity-block">
+                          <h3>Upcoming Events Near You</h3>
+                        </div>
+                        <ul class="community-events-results">
+                          <li>
+                            <div class="event-info">
+                              <div class="dashicons event-icon event-meetup"></div>
+                              <div class="event-info-inner">
+                                <span class="event-title">WordPress Meetup Shanghai</span>
+                              </div>
+                            </div>
+                            <div class="event-date-time">
+                              <span class="event-date">April 3, 2026</span>
+                              <span class="event-time">7:00 pm</span>
+                            </div>
+                          </li>
+                          <li>
+                            <div class="event-info">
+                              <div class="dashicons event-icon event-wordcamp"></div>
+                              <div class="event-info-inner">
+                                <span class="event-title">WordCamp Asia Contributor Day</span>
+                              </div>
+                            </div>
+                            <div class="event-date-time">
+                              <span class="event-date">April 18, 2026</span>
+                              <span class="event-time">9:30 am</span>
+                            </div>
+                          </li>
+                        </ul>
+                      </div>
+                      <div class="rss-widget">
+                        <h3>WordPress Blog</h3>
+                        <ul>
+                          <li><a class="rsswidget" href="#">Inside the next generation of block themes</a><span class="rss-date">March 25, 2026</span><div class="rssSummary">A closer look at design tooling, patterns, and editorial workflows.</div></li>
+                          <li><a class="rsswidget" href="#">Improving the admin experience across classic screens</a><span class="rss-date">March 18, 2026</span><div class="rssSummary">Updates focused on consistency, clarity, and accessibility.</div></li>
+                          <li><a class="rsswidget" href="#">Performance highlights from the latest release cycle</a><span class="rss-date">March 12, 2026</span><div class="rssSummary">Core contributors share the biggest wins and what shipped.</div></li>
+                        </ul>
+                      </div>
+                      <p class="community-events-footer">
+                        <a href="#" target="_blank">Meetups <span class="screen-reader-text">(opens in a new tab)</span><span aria-hidden="true" class="dashicons dashicons-external"></span></a>
+                        |
+                        <a href="#" target="_blank">WordCamps <span class="screen-reader-text">(opens in a new tab)</span><span aria-hidden="true" class="dashicons dashicons-external"></span></a>
+                        |
+                        <a href="#" target="_blank">News <span class="screen-reader-text">(opens in a new tab)</span><span aria-hidden="true" class="dashicons dashicons-external"></span></a>
+                      </p>
+                    </div>
+                  </div>
+                  </div>
+                </div>
+
+                <div id="postbox-container-3" class="postbox-container"></div>
+                <div id="postbox-container-4" class="postbox-container"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="clear"></div>
+        </div>
+        <div class="clear"></div>
+      </div>
+      <div class="clear"></div>
+    </div>
+    <div id="wpfooter" role="contentinfo">
+      <p id="footer-left" class="alignleft"><span id="footer-thankyou">Thank you for creating with <a href="https://wordpress.org/">WordPress</a>.</span></p>
+      <p id="footer-upgrade" class="alignright">Version 6.8.2</p>
+      <div class="clear"></div>
+    </div>
+    <div class="clear"></div>
+  </div>
+<script src="./admin-interactions.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+name: honeypoint-wordpress
+
+# 单容器：BunkerWeb(nginx+ModSecurity) + 指纹采集 sidecar + 本地 syslog 落盘/转发
+# 全部在一个容器里（single/Dockerfile），启动时从环境变量渲染 nginx 配置，
+# 不需要 scheduler / autoconf。改配置后 `docker compose up -d --build` 即可。
+
+services:
+  honeypoint:
+    build: ./single
+    image: honeypoint-single:latest
+    container_name: honeypoint
+    restart: unless-stopped
+    ports:
+      - "${BW_HTTP_PORT:-8088}:8080"
+    environment:
+      # ---- 站点 ----
+      SERVER_NAME: "${SITE_HOST:-honeypot.local}"
+      # 有 CDN/LB 在前面时打开真实 IP：
+      # USE_REAL_IP: "yes"
+      # REAL_IP_FROM: "203.0.113.0/24"
+      # REAL_IP_HEADER: "X-Forwarded-For"
+      # ---- 只告警不拦截：取消注释 ----
+      # MODSECURITY_SEC_RULE_ENGINE: "DetectionOnly"
+      # ---- syslog 外发到指定目标：host:port[:tcp|udp]，留空 = 只落本地 ----
+      SYSLOG_FORWARD: "${SYSLOG_FORWARD:-}"
+    volumes:
+      # 静态文件放在 /var/www/html/<SERVER_NAME>/ 子目录（BunkerWeb MULTISITE 布局）
+      - ./wordpress:/var/www/html/${SITE_HOST:-honeypot.local}:ro
+      # 日志落到命名卷（容器以 uid 101 运行，bind 宿主目录会没权限写）。
+      # 查看：docker compose exec honeypoint tail -f /data/logs/access.log
+      #       docker compose cp honeypoint:/data/logs/access.log -
+      - hp-logs:/data/logs
+
+volumes:
+  hp-logs:
