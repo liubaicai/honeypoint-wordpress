@@ -264,19 +264,70 @@ honeypot ──SYSLOG_FORWARD──► syslog-forwarder (:5514/udp|tcp)
                             Worker 任务「蜜罐Web日志」 ── DSL worker_honeypot_web.dsl.json ──► ClickHouse normalized_events
 ```
 
-forwarder 封装后，一条 Kafka 消息长这样（信封字段在顶层，honeypot 的 JSON 同时出现在 `message_json` 和顶层平铺）：
+forwarder 封装后，一条 Kafka 消息长这样（下面是**合法 JSON**，可以直接贴进 caribbean 的规则测试框；信封字段在顶层，honeypot 的 JSON 同时出现在 `message_json` 和顶层平铺）：
 
 ```json
 {
   "schema_version": "syslog-forwarder/v1",
-  "source": "syslog", "log_type": "syslog",
-  "ingest_time": "2026-12-01T06:47:29.873Z",
-  "transport": "udp", "source_ip": "203.0.113.7",
-  "host": "59a3c2a24993", "app_name": "honeypot",
-  "severity": 4,
-  "message": "<190>Dec  1 06:47:29 59a3c2a24993 honeypot: {\"ts\":...}",   ← 原始整帧
-  "message_json": { "ts": "2026-12-01T06:47:29Z", "ts_ms": 1796107649892, "type": "waf_alert", ... },
-  "ts": "2026-12-01T06:47:29Z", "ts_ms": 1796107649892, "type": "waf_alert", "src_ip": "203.0.113.7", "data": { ... }
+  "forwarder_id": "syslog-forwarder-default",
+  "source": "syslog",
+  "log_type": "syslog",
+  "ingest_time": "2026-12-01T06:47:29.900Z",
+  "event_time": "2026-12-01T06:47:29Z",
+  "transport": "udp",
+  "listener": "udp-default",
+  "remote_addr": "203.0.113.7:40000",
+  "source_ip": "203.0.113.7",
+  "raw": "<187>Dec  1 06:47:29 59a3c2a24993 honeypot: {\"ts\":\"2026-12-01T06:47:29Z\",\"ts_ms\":1796107649892,\"type\":\"waf_alert\",\"hostname\":\"59a3c2a24993\",\"src_ip\":\"203.0.113.7\",\"tag\":\"bw_error\",\"data\":{\"level\":\"error\",\"conn\":\"69\",\"blocked\":true,\"id\":\"949110\",\"msg\":\"\",\"uri\":\"/wp-login/\",\"unique_id\":\"179610764944.076775\",\"score\":10,\"client\":\"203.0.113.7\",\"request\":\"GET /wp-login/?log=admin&pwd=%27%20OR%201%3D1-- HTTP/1.1\",\"raw\":\"...\"}}",
+  "message": "{\"ts\":\"2026-12-01T06:47:29Z\",\"ts_ms\":1796107649892,\"type\":\"waf_alert\",\"hostname\":\"59a3c2a24993\",\"src_ip\":\"203.0.113.7\",\"tag\":\"bw_error\",\"data\":{\"level\":\"error\",\"conn\":\"69\",\"blocked\":true,\"id\":\"949110\",\"msg\":\"\",\"uri\":\"/wp-login/\",\"unique_id\":\"179610764944.076775\",\"score\":10,\"client\":\"203.0.113.7\",\"request\":\"GET /wp-login/?log=admin&pwd=%27%20OR%201%3D1-- HTTP/1.1\",\"raw\":\"...\"}}",
+  "syslog_format": "rfc3164",
+  "priority": 187,
+  "facility": 23,
+  "facility_label": "local7",
+  "severity": 3,
+  "severity_label": "err",
+  "host": "59a3c2a24993",
+  "hostname": "59a3c2a24993",
+  "app_name": "honeypot",
+  "message_json": {
+    "ts": "2026-12-01T06:47:29Z",
+    "ts_ms": 1796107649892,
+    "type": "waf_alert",
+    "hostname": "59a3c2a24993",
+    "src_ip": "203.0.113.7",
+    "tag": "bw_error",
+    "data": {
+      "level": "error",
+      "conn": "69",
+      "blocked": true,
+      "id": "949110",
+      "msg": "",
+      "uri": "/wp-login/",
+      "unique_id": "179610764944.076775",
+      "score": 10,
+      "client": "203.0.113.7",
+      "request": "GET /wp-login/?log=admin&pwd=%27%20OR%201%3D1-- HTTP/1.1",
+      "raw": "..."
+    }
+  },
+  "ts": "2026-12-01T06:47:29Z",
+  "ts_ms": 1796107649892,
+  "type": "waf_alert",
+  "src_ip": "203.0.113.7",
+  "tag": "bw_error",
+  "data": {
+    "level": "error",
+    "conn": "69",
+    "blocked": true,
+    "id": "949110",
+    "msg": "",
+    "uri": "/wp-login/",
+    "unique_id": "179610764944.076775",
+    "score": 10,
+    "client": "203.0.113.7",
+    "request": "GET /wp-login/?log=admin&pwd=%27%20OR%201%3D1-- HTTP/1.1",
+    "raw": "..."
+  }
 }
 ```
 
@@ -296,93 +347,93 @@ forwarder 封装后，一条 Kafka 消息长这样（信封字段在顶层，hon
     {
       "type": "field",
       "target": "type",
-      "in": ["access", "fingerprint", "waf_alert"]
+      "in": [
+        "access",
+        "fingerprint",
+        "waf_alert"
+      ]
     }
   ],
   "pipeline": [
-    {"step": "extract", "source": "ts", "target": "event_time", "type": "datetime", "transform": "parse_time", "args": ["RFC3339"]},
-    {"step": "transform", "target": "event_time", "function": "coalesce", "args": ["$event.event_time", "$event.ingest_time"]},
-    {"step": "extract", "type": "int", "source": "ts_ms", "target": "log_timestamp_ms", "default": 0},
-
-    {"step": "extract", "source": "src_ip", "target": "src_ip", "default": ""},
-    {"step": "transform", "target": "src_ip", "function": "coalesce", "args": ["$event.source_ip"]},
-    {"step": "extract", "source": "hostname", "target": "host", "default": ""},
-    {"step": "transform", "target": "host", "function": "coalesce", "args": ["$event.host", "$event.hostname"]},
-    {"step": "extract", "source": "", "target": "log_type", "default": "honeypot_web"},
-    {"step": "extract", "source": "type", "target": "event_type", "default": ""},
-    {"step": "extract", "type": "int", "source": "tenant_id", "target": "tenant_id", "default": 0},
-    {"step": "extract", "type": "int", "source": "customer_id", "target": "customer_id", "default": 0},
-    {"step": "extract", "source": "device_id", "target": "device_id", "default": ""},
-    {"step": "extract", "source": "message_json.data", "target": "payload", "transform": "to_json", "default": ""},
-    {"step": "extract", "source": "", "target": "proto", "default": "tcp"},
-
-    {"step": "route", "mode": "switch", "switch": {
-      "key": "type",
-      "cases": {
-        "access": {"pipeline": [
-          {"step": "aggregate", "function": "join", "targets": ["message_json.data.request_method", "message_json.data.request_uri"], "into": "message", "separator": " "},
-          {"step": "extract", "source": "message_json.data.request_uri", "target": "request", "default": ""},
-          {"step": "extract", "type": "int", "source": "message_json.data.status", "target": "http_status", "default": 0},
-          {"step": "extract", "source": "message_json.data.request_id", "target": "log_id", "default": ""},
-          {"step": "extract", "source": "message_json.data.http_user_agent", "target": "alert_context", "default": ""},
-          {"step": "extract", "source": "message_json.data.http_user_agent", "target": "attack_tool", "default": ""},
-          {"step": "extract", "source": "", "target": "alert_category", "default": "web_access"},
-          {"step": "extract", "source": "", "target": "alert_action", "default": "allowed"},
-          {"step": "extract", "source": "", "target": "level", "default": 4},
-          {"step": "extract", "source": "", "target": "alert_severity", "default": 4}
-        ]},
-        "fingerprint": {"pipeline": [
-          {"step": "extract", "source": "message_json.data.fp.visitor_id", "target": "wid", "default": ""},
-          {"step": "extract", "source": "message_json.data.fp.visitor_id", "target": "log_id", "default": ""},
-          {"step": "extract", "source": "message_json.data.fp.visitor_id", "target": "message", "default": ""},
-          {"step": "extract", "source": "message_json.data.fp.page.url", "target": "request", "default": ""},
-          {"step": "extract", "source": "message_json.data.user_agent", "target": "alert_context", "default": ""},
-          {"step": "extract", "source": "message_json.data.fp.navigator.platform", "target": "attack_tool_category", "default": ""},
-          {"step": "extract", "source": "message_json.data.fp.navigator.webdriver", "target": "alert_action", "default": ""},
-          {"step": "transform", "target": "alert_action", "function": "coalesce", "args": [""]},
-          {"step": "extract", "source": "", "target": "alert_category", "default": "browser_fingerprint"},
-          {"step": "extract", "source": "", "target": "level", "default": 4},
-          {"step": "extract", "source": "", "target": "alert_severity", "default": 4}
-        ]},
-        "waf_alert": {"pipeline": [
-          {"step": "extract", "type": "int", "source": "message_json.data.id", "target": "alert_sid", "default": 0},
-          {"step": "extract", "source": "message_json.data.msg", "target": "alert_msg", "default": ""},
-          {"step": "extract", "source": "message_json.data.msg", "target": "message", "default": ""},
-          {"step": "transform", "target": "message", "function": "coalesce", "args": ["$event.message_json.data.raw"]},
-          {"step": "extract", "source": "message_json.data.request", "target": "request", "default": ""},
-          {"step": "extract", "source": "message_json.data.uri", "target": "alert_context", "default": ""},
-          {"step": "extract", "source": "message_json.data.unique_id", "target": "log_id", "default": ""},
-          {"step": "extract", "source": "message_json.data.unique_id", "target": "wid", "default": ""},
-          {"step": "extract", "type": "int", "source": "message_json.data.score", "target": "waf_risk_score", "default": 0},
-          {"step": "extract", "source": "", "target": "alert_category", "default": "web_attack"},
-          {"step": "route", "mode": "if_else", "if_else": {
-            "condition": {"type": "field", "target": "message_json.data.blocked", "equals": "true"},
-            "then": {"pipeline": [
-              {"step": "extract", "source": "", "target": "level", "default": 2},
-              {"step": "extract", "source": "", "target": "alert_severity", "default": 2},
-              {"step": "extract", "source": "", "target": "alert_action", "default": "blocked"}
-            ]},
-            "else": {"pipeline": [
-              {"step": "extract", "source": "", "target": "level", "default": 3},
-              {"step": "extract", "source": "", "target": "alert_severity", "default": 3},
-              {"step": "extract", "source": "", "target": "alert_action", "default": "detected"}
-            ]}
-          }}
-        ]}
-      },
-      "default": {"pipeline": [
-        {"step": "extract", "source": "message", "target": "message", "default": ""}
-      ]}
-    }},
-
-    {"step": "validate", "rule": "not_null", "target": "event_time", "severity": "error", "message": "event_time 缺失"}
-  ],
-  "error_handling": {
-    "on_extract_error": "ignore",
-    "on_validate_error": "mark_failed"
-  }
-}
-```
+    {
+      "step": "aggregate",
+      "function": "coalesce",
+      "targets": [
+        "$event.message_json.data",
+        "$event.data"
+      ],
+      "into": "data"
+    },
+    {
+      "step": "extract",
+      "source": "ts",
+      "target": "event_time",
+      "type": "datetime",
+      "transform": "parse_time",
+      "args": [
+        "RFC3339"
+      ]
+    },
+    {
+      "step": "transform",
+      "target": "event_time",
+      "function": "coalesce",
+      "args": [
+        "$event.event_time",
+        "$event.ingest_time"
+      ]
+    },
+    {
+      "step": "extract",
+      "type": "int",
+      "source": "ts_ms",
+      "target": "log_timestamp_ms",
+      "default": 0
+    },
+    {
+      "step": "extract",
+      "source": "src_ip",
+      "target": "src_ip",
+      "default": ""
+    },
+    {
+      "step": "transform",
+      "target": "src_ip",
+      "function": "coalesce",
+      "args": [
+        "$event.source_ip"
+      ]
+    },
+    {
+      "step": "extract",
+      "source": "hostname",
+      "target": "host",
+      "default": ""
+    },
+    {
+      "step": "transform",
+      "target": "host",
+      "function": "coalesce",
+      "args": [
+        "$event.host",
+        "$event.hostname"
+      ]
+    },
+    {
+      "step": "extract",
+      "source": "",
+      "target": "log_type",
+      "default": "honeypot_web"
+    },
+    {
+      "step": "extract",
+      "source": "type",
+      "target": "event_type",
+      "default": ""
+    },
+    {
+      "step": "extract",
+      "type": "int",
 
 #### 字段映射
 
@@ -417,6 +468,341 @@ forwarder 封装后，一条 Kafka 消息长这样（信封字段在顶层，hon
 - `aggregate` 的 `concat` **忽略 separator**，要带分隔符请用 `join`。
 - `transform coalesce` 的 `target` 必须先 `extract` 过，否则报「字段未抽取」。
 - `alert_sid` 在 ClickHouse 里是 `Int64`，规则号必须 `"type": "int"`。
+
+#### 在 caribbean「运行测试」里验证这条规则
+
+测试面板（`POST /api/v1/datacenter/models/{id}/parser-rules/test`）对样本有两种处理：**纯 JSON 原样喂给 DSL**；非 JSON 走 syslog-forwarder 封装（`data` 落在 `message_json.data`）。规则开头用一行 `aggregate coalesce` 把两种位置归一到 `$output.data`，所以下面两种贴法都能解析且结果相同：
+
+| 贴什么 | 可行 | 说明 |
+|---|---|---|
+| 完整帧 `<187>Dec  1 06:47:29 59a3c2a24993 honeypot: {…}` | ✅ | 走 forwarder 路径，和线上完全一致，**推荐** |
+| 只贴 JSON 部分 `{"ts":…,"type":"waf_alert",…}` | ✅ | 快速验证字段映射 |
+| 上面的 forwarder 信封 JSON | ✅ | 验证平铺逻辑 |
+| 多帧一起贴 / 带 ``` ``` 围栏 / 被转义的字符串字面量 | ❌ `事件未命中 DSL 条件` | 一次只能一条，不要带围栏和引号 |
+| `tools/parse_logs.py` 的输出（`2026-…Z 127.0.0.1 waf_alert: {…}`） | ❌ 同上 | 那是本地落盘格式，不是输入格式 |
+| 其它设备的 syslog | ❌ 同上 | 预期行为，`matchers` 只认 honeypot 的 `type` |
+
+看到 `事件未命中 DSL 条件` 先对照这张表——它表示 `matchers` 没找到顶层 `type ∈ {access, fingerprint, waf_alert}`，不是 DSL 本身的问题。
+
+      "source": "tenant_id",
+      "target": "tenant_id",
+      "default": 0
+    },
+    {
+      "step": "extract",
+      "type": "int",
+      "source": "customer_id",
+      "target": "customer_id",
+      "default": 0
+    },
+    {
+      "step": "extract",
+      "source": "device_id",
+      "target": "device_id",
+      "default": ""
+    },
+    {
+      "step": "extract",
+      "source": "$output.data",
+      "target": "payload",
+      "transform": "to_json",
+      "default": ""
+    },
+    {
+      "step": "extract",
+      "source": "",
+      "target": "proto",
+      "default": "tcp"
+    },
+    {
+      "step": "route",
+      "mode": "switch",
+      "switch": {
+        "key": "type",
+        "cases": {
+          "access": {
+            "pipeline": [
+              {
+                "step": "aggregate",
+                "function": "join",
+                "targets": [
+                  "$output.data.request_method",
+                  "$output.data.request_uri"
+                ],
+                "into": "message",
+                "separator": " "
+              },
+              {
+                "step": "extract",
+                "source": "$output.data.request_uri",
+                "target": "request",
+                "default": ""
+              },
+              {
+                "step": "extract",
+                "type": "int",
+                "source": "$output.data.status",
+                "target": "http_status",
+                "default": 0
+              },
+              {
+                "step": "extract",
+                "source": "$output.data.request_id",
+                "target": "log_id",
+                "default": ""
+              },
+              {
+                "step": "extract",
+                "source": "$output.data.http_user_agent",
+                "target": "alert_context",
+                "default": ""
+              },
+              {
+                "step": "extract",
+                "source": "$output.data.http_user_agent",
+                "target": "attack_tool",
+                "default": ""
+              },
+              {
+                "step": "extract",
+                "source": "",
+                "target": "alert_category",
+                "default": "web_access"
+              },
+              {
+                "step": "extract",
+                "source": "",
+                "target": "alert_action",
+                "default": "allowed"
+              },
+              {
+                "step": "extract",
+                "source": "",
+                "target": "level",
+                "default": 4
+              },
+              {
+                "step": "extract",
+                "source": "",
+                "target": "alert_severity",
+                "default": 4
+              }
+            ]
+          },
+          "fingerprint": {
+            "pipeline": [
+              {
+                "step": "extract",
+                "source": "$output.data.fp.visitor_id",
+                "target": "wid",
+                "default": ""
+              },
+              {
+                "step": "extract",
+                "source": "$output.data.fp.visitor_id",
+                "target": "log_id",
+                "default": ""
+              },
+              {
+                "step": "extract",
+                "source": "$output.data.fp.visitor_id",
+                "target": "message",
+                "default": ""
+              },
+              {
+                "step": "extract",
+                "source": "$output.data.fp.page.url",
+                "target": "request",
+                "default": ""
+              },
+              {
+                "step": "extract",
+                "source": "$output.data.user_agent",
+                "target": "alert_context",
+                "default": ""
+              },
+              {
+                "step": "extract",
+                "source": "$output.data.fp.navigator.platform",
+                "target": "attack_tool_category",
+                "default": ""
+              },
+              {
+                "step": "extract",
+                "source": "$output.data.fp.navigator.webdriver",
+                "target": "alert_action",
+                "default": ""
+              },
+              {
+                "step": "extract",
+                "source": "",
+                "target": "alert_category",
+                "default": "browser_fingerprint"
+              },
+              {
+                "step": "extract",
+                "source": "",
+                "target": "level",
+                "default": 4
+              },
+              {
+                "step": "extract",
+                "source": "",
+                "target": "alert_severity",
+                "default": 4
+              }
+            ]
+          },
+          "waf_alert": {
+            "pipeline": [
+              {
+                "step": "extract",
+                "type": "int",
+                "source": "$output.data.id",
+                "target": "alert_sid",
+                "default": 0
+              },
+              {
+                "step": "extract",
+                "source": "$output.data.msg",
+                "target": "alert_msg",
+                "default": ""
+              },
+              {
+                "step": "extract",
+                "source": "$output.data.msg",
+                "target": "message",
+                "default": ""
+              },
+              {
+                "step": "transform",
+                "target": "message",
+                "function": "coalesce",
+                "args": [
+                  "$output.data.raw"
+                ]
+              },
+              {
+                "step": "extract",
+                "source": "$output.data.request",
+                "target": "request",
+                "default": ""
+              },
+              {
+                "step": "extract",
+                "source": "$output.data.uri",
+                "target": "alert_context",
+                "default": ""
+              },
+              {
+                "step": "extract",
+                "source": "$output.data.unique_id",
+                "target": "log_id",
+                "default": ""
+              },
+              {
+                "step": "extract",
+                "source": "$output.data.unique_id",
+                "target": "wid",
+                "default": ""
+              },
+              {
+                "step": "extract",
+                "type": "int",
+                "source": "$output.data.score",
+                "target": "waf_risk_score",
+                "default": 0
+              },
+              {
+                "step": "extract",
+                "source": "",
+                "target": "alert_category",
+                "default": "web_attack"
+              },
+              {
+                "step": "route",
+                "mode": "if_else",
+                "if_else": {
+                  "condition": {
+                    "type": "field",
+                    "target": "$output.data.blocked",
+                    "equals": "true"
+                  },
+                  "then": {
+                    "pipeline": [
+                      {
+                        "step": "extract",
+                        "source": "",
+                        "target": "level",
+                        "default": 2
+                      },
+                      {
+                        "step": "extract",
+                        "source": "",
+                        "target": "alert_severity",
+                        "default": 2
+                      },
+                      {
+                        "step": "extract",
+                        "source": "",
+                        "target": "alert_action",
+                        "default": "blocked"
+                      }
+                    ]
+                  },
+                  "else": {
+                    "pipeline": [
+                      {
+                        "step": "extract",
+                        "source": "",
+                        "target": "level",
+                        "default": 3
+                      },
+                      {
+                        "step": "extract",
+                        "source": "",
+                        "target": "alert_severity",
+                        "default": 3
+                      },
+                      {
+                        "step": "extract",
+                        "source": "",
+                        "target": "alert_action",
+                        "default": "detected"
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "default": {
+          "pipeline": [
+            {
+              "step": "extract",
+              "source": "message",
+              "target": "message",
+              "default": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "step": "validate",
+      "rule": "not_null",
+      "target": "event_time",
+      "severity": "error",
+      "message": "event_time 缺失"
+    }
+  ],
+  "error_handling": {
+    "on_extract_error": "ignore",
+    "on_validate_error": "mark_failed"
+  }
+}
+```
 
 #### 部署清单（caribbean 侧）
 
