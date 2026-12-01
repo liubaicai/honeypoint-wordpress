@@ -24,6 +24,7 @@ Internet ──8080──►  nginx (BunkerWeb 1.6 + ModSecurity + OWASP CRS 4) 
 ### 1. 启动
 
 ```bash
+cp .env.example .env            # 按需修改：端口、站点名、SYSLOG_FORWARD、真实 IP 三项
 docker compose up -d --build
 docker compose ps                      # 只有 honeypoint 一个服务，约 10 秒后 healthy
 docker logs honeypoint                 # 看到 "Starting nginx ..." 且无 Exception 即正常

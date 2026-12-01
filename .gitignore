@@ -5,3 +5,6 @@ __pycache__/
 # 本地覆盖（例如填了真实 syslog 目标的 .env），保留 .env 本身作为模板
 .env.local
 *.local
+
+# 部署配置（含真实 syslog 目标等），由 .env.example 复制修改
+.env
